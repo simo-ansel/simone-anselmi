@@ -6,17 +6,18 @@ category: Linux server hardening
 domains: [hardening, network]
 stack: ['Bash', 'OpenSSH', 'firewalld / UFW', 'Fail2Ban', 'auditd', 'sysctl']
 highlights:
-  - Refuses to disable password login until a working SSH key or CA is in place
-  - Every SSH change is validated by sshd itself and reverted if invalid
-  - Audit, dry-run, apply and rollback modes on four distribution families
+  - Refuses any change that would lock the admin out of SSH
+  - Validates every SSH change, then checks the values sshd really uses
+  - Tested end to end in containers on Debian, Ubuntu and Fedora in CI
 repo: https://github.com/simo-ansel/HardServer
 illustration: server-hardening-cover
-coverAlt: 'Control flow of the tool: preflight checks, a backup of every file, validation of the new configuration and only then the change. Without an SSH key the tool stops and explains; a failed validation restores the backup; rollback restores the previous state. The audit mode runs the same checks without modifying anything.'
-coverCaption: 'Fig. 1 · Control flow. Every change is checked before, validated during and reversible after.'
+coverAlt: 'Control flow of the tool: lockout checks, a backup of every file, validation and restart of sshd, then verification of the values in force. On a lockout risk the tool stops and explains; an invalid configuration or a failed restart is restored from the backup; rollback restores the previous state. The audit mode runs the same checks without modifying anything.'
+coverCaption: 'Fig. 1 · Control flow. Every change is checked before, validated during, verified after and reversible.'
 specs:
   - ['Distributions', 'Debian, RHEL, Arch and SUSE families']
   - ['Modes', 'audit · dry-run · apply · rollback']
   - ['Controls', 'SSH, firewall, Fail2Ban, auditd, kernel, updates']
+  - ['Tests', 'Container smoke tests in CI']
   - ['Static analysis', 'ShellCheck clean']
   - ['Licence', 'MIT']
 ---
@@ -40,11 +41,11 @@ Each control answers a specific way a server gets attacked or abused.
 | Modern SSH crypto | Curve25519 key exchange, ChaCha20-Poly1305 and AES-GCM, encrypt-then-MAC | Downgrade to weak or legacy algorithms |
 | Default-deny firewall | UFW or firewalld, only declared ports open | Services exposed by accident |
 | Fail2Ban | Bans after repeated failures, `jail.local`, verbose SSH logging | Repeated login attempts from the same source |
-| auditd | Write and attribute watches on sensitive files and `sudoers.d`, execution of module tools | Silent tampering with credentials, privileges or the kernel |
+| auditd | Write and attribute watches on sensitive files and `sudoers.d`, kernel module load and unload syscalls | Silent tampering with credentials, privileges or the kernel |
 | Network sysctl | Reverse-path filtering, no ICMP redirects or source routing, SYN cookies, martian logging | IP spoofing, route manipulation and SYN floods |
 | Kernel sysctl | `kptr_restrict=2`, `dmesg_restrict=1` | Kernel address leaks that help local exploitation |
 | Link protection | `fs.protected_symlinks`, `fs.protected_hardlinks` | Symlink and hardlink attacks in world-writable directories |
-| Security updates | `unattended-upgrades` or `dnf-automatic`, security updates only | Known vulnerabilities that already have a patch |
+| Security updates | `unattended-upgrades` or `dnf-automatic`, set to install security updates | Known vulnerabilities that already have a patch |
 
 The link protection row is the defensive side of an attack practised in the [Leviathan](/wargames/leviathan/) write-up: a privileged program that reads a fixed path in `/tmp`, redirected to a protected file through a symlink. With `fs.protected_symlinks=1` the kernel refuses to follow that link.
 
@@ -52,16 +53,15 @@ The link protection row is the defensive side of an attack practised in the [Lev
 
 One entry point and single-purpose modules, `preflight`, `backup`, `ssh`, `ssh_ca`, `services`, `distro` and `ui`, communicating through prefixed functions. Distribution differences are resolved once, at start-up, so the modules never branch on the distribution themselves.
 
-Every function that modifies the system has a matching `::audit` function that inspects the same state without touching it. `--audit` and `--apply` are therefore built from the same list of controls and cannot drift apart: the audit always reports on exactly what the tool would change.
+Every function that modifies the system has a matching `::audit` function that inspects the same state without touching it. `--audit` and `--apply` are therefore built from the same list of controls and cannot drift apart, and `--dry-run` walks the same code path as `--apply`, printing each action instead of performing it.
 
 ## Engineering decisions
 
-- **Lockout check first.** Before SSH is touched, preflight decides whether access is safe: password login kept on, an SSH certificate authority configured, or an `authorized_keys` entry for the admin user. If none holds, the tool stops and prints the commands to install a key. Run over SSH, it also warns to keep the current session open until access is confirmed from a second terminal.
-- **Validate, then commit.** The new SSH configuration is rendered to a temporary file, installed and checked with `sshd -t`. If validation fails, the previous file is restored immediately, or removed if it did not exist. No hardening is better than an unreachable server.
-- **The firewall never cuts the session.** The SSH port is opened before the default-deny policy is enabled.
-- **Drop-in files, not edits.** Settings go to `sshd_config.d/99-hardserver.conf`, `sysctl.d/99-hardserver.conf`, `audit/rules.d/` and Fail2Ban's `jail.local`. They survive reboots and package updates, and undoing a control means deleting one file.
-- **Rollback that also removes.** Each run creates a timestamped backup directory with mode `700` and a manifest. Files the tool created are recorded as such, so `--rollback` deletes them instead of leaving them behind.
-- **Avoiding self-inflicted bans.** Fail2Ban ignores loopback and the configured local networks, and switches to the systemd journal backend on systems without `/var/log/auth.log`.
+- **Lockout check first.** Before SSH is touched, preflight confirms that the admin user keeps a way in: an `authorized_keys` entry (options such as `from=` included) or a certificate authority, and no rule that would shut them out, such as `PermitRootLogin no` for a root admin, an `AllowUsers` list without them or a port SELinux does not allow sshd to bind. If any check fails, nothing is changed and the tool prints the fix.
+- **The first value wins.** sshd keeps the first value it reads for each directive and loads drop-ins in lexical order. The settings go to `sshd_config.d/00-hardserver.conf`, ahead of distribution files such as `50-cloud-init.conf`, which re-enables password login on cloud images; a file named `99-` would be silently overridden.
+- **Validate, restart, verify.** The new configuration is checked with `sshd -t` and reverted if invalid. If sshd then fails to restart, the previous configuration is restored and the service restarted, because a stopped sshd accepts no new connections. Finally the effective values from `sshd -T` are compared with the requested ones, and any setting overridden elsewhere is reported as an error.
+- **The firewall never cuts the session.** The SSH port in the new configuration and the one in use are both opened before the default-deny policy is enabled, so a failed port change cannot lock out the next login.
+- **Reversible files.** Settings live in drop-ins and `jail.local`, so they survive package updates. Each run keeps a timestamped backup with a manifest that also records the files the tool created, and `--rollback` restores or deletes them, then reloads sshd (only after `sshd -t` passes), Fail2Ban, auditd and sysctl.
 
 ## SSH certificate authority
 
@@ -69,11 +69,13 @@ With `authorized_keys`, every server must be edited whenever someone joins or le
 
 ## Verification
 
-- `--audit` reports the state of every control without changing anything, and `--dry-run` lists each change before it is made.
-- On the system, each SSH change is validated by `sshd -t` before it takes effect, and a failed validation is reverted automatically.
-- The whole code base passes `shellcheck -S warning` with no findings.
+- An end-to-end smoke test runs in throwaway containers seeded with a cloud-init drop-in. It checks the effective sshd settings after `--apply`, the restored state after `--rollback`, that `--dry-run` changes nothing, and that each lockout scenario is refused without touching a file.
+- CI runs it on Debian 12, Ubuntu 24.04 and Fedora on every push, together with `shellcheck -S warning`.
+- On a live system, `--audit` reports every control without changing anything, and each SSH change is validated by `sshd -t` and verified with `sshd -T`.
 
 ## Limitations
 
 - **A baseline, not a policy.** It hardens the operating system and its remote access. Application services such as web servers or databases need their own hardening, and SELinux or AppArmor policies are detected but not configured.
+- **Rollback covers files.** Firewall rules and installed packages are left as they are, and removed kernel parameters keep their value until the next reboot.
+- **Tests cover the logic.** Containers have no systemd or netfilter, so the running services themselves are not exercised by the automated tests.
 - **Four distribution families.** Package names, service names, log paths and firewalls are mapped for the Debian, RHEL, Arch and SUSE families; other distributions are outside the supported set.
