@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" class="dg" role="img" aria-label="Stack-smashing payload. Above, the normal stack frame from low to high addresses: the local buffer, the saved frame pointer and the saved return address. Below, the overflowing input written over the same range: a NOP sled, the shellcode, padding, and a new return address that points back into the NOP sled, so the function's return jumps into the injected code.">
+  <!-- Address axis -->
+  <text class="t-label" x="40" y="28">LOW ADDRESSES</text>
+  <text class="t-label" x="720" y="28" text-anchor="end">HIGH ADDRESSES</text>
+  <path class="ln-faint" d="M40 40H712"/>
+  <path class="fill-faint" d="M720 40L712 36.5L712 43.5Z"/>
+
+  <!-- Normal frame -->
+  <text class="t-caps t-muted" x="40" y="74">STACK FRAME</text>
+  <rect class="box-soft" x="40" y="86" width="430" height="46"/>
+  <text class="t-md" x="255" y="114" text-anchor="middle">char buf[N]</text>
+  <rect class="box-soft" x="470" y="86" width="120" height="46"/>
+  <text class="t-md" x="530" y="114" text-anchor="middle">saved EBP</text>
+  <rect class="box-soft" x="590" y="86" width="130" height="46"/>
+  <text class="t-md" x="655" y="114" text-anchor="middle">return addr</text>
+
+  <!-- Overflowing input -->
+  <text class="t-caps t-muted" x="40" y="176">OVERFLOWING INPUT</text>
+  <rect class="box" x="40" y="188" width="250" height="46"/>
+  <path class="hatch-ln" d="M60 188L40 208M80 188L40 228M100 188L54 234M120 188L74 234M140 188L94 234M160 188L114 234M180 188L134 234M200 188L154 234M220 188L174 234M240 188L194 234M260 188L214 234M280 188L234 234M290 198L254 234M290 218L274 234"/>
+  <text class="t-md" x="165" y="216" text-anchor="middle">NOP sled</text>
+  <rect class="box" x="290" y="188" width="180" height="46"/>
+  <text class="t-md" x="380" y="216" text-anchor="middle">shellcode</text>
+  <rect class="box-ghost" x="470" y="188" width="120" height="46"/>
+  <text class="t-md t-muted" x="530" y="216" text-anchor="middle">padding</text>
+  <rect class="box-signal" x="590" y="188" width="130" height="46"/>
+  <text class="t-md t-signal" x="655" y="216" text-anchor="middle">addr in sled</text>
+
+  <!-- Overwrite marks -->
+  <path class="ln-faint dash" d="M470 132V188M590 132V188M720 132V188"/>
+
+  <!-- Hijacked return -->
+  <path class="ln-signal" d="M655 234V266H140V242"/>
+  <path class="fill-signal" d="M140 235L136.5 243L143.5 243Z"/>
+  <text class="t-label t-signal" x="398" y="284" text-anchor="middle">RET JUMPS INTO THE SLED, EXECUTION SLIDES INTO THE SHELLCODE</text>
+</svg>

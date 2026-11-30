@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ProjectList from '../components/ProjectList.astro';
+import WargameList from '../components/WargameList.astro';
+import Coverage from '../components/Coverage.astro';
+import Arrow from '../components/Arrow.astro';
+import { getCoverage, getProjects, getWargames } from '../lib/content';
+import { about, education, experience, principles, profile, skills } from '../data/profile';
+
+// The home page features the first projects by `order`; /projects/ lists all of them.
+// Every wargame fits in the compact scoreboard.
+const HOME_PROJECTS = 3;
+const projects = await getProjects();
+const wargames = await getWargames();
+const coverage = getCoverage(projects, wargames);
+const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<BaseLayout>
+  <Hero projectCount={projects.length} wargameCount={wargames.length} />
+
+  <Section id="about" title="About">
+    <div class="about">
+      <p class="lede">{about.lede}</p>
+      <div class="body">
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+
+    <h3 class="mono sub">How I work</h3>
+    <ol class="principles">
+      {
+        principles.map((p, i) => (
+          <li class="panel">
+            <span class="ref">{String(i + 1).padStart(2, '0')}</span>
+            <h4>{p.title}</h4>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section
+    id="projects"
+    title="Projects"
+    lead="Security tools built end to end: the threat they address, the design decisions and how each one is verified."
+    more={{ href: '/projects/', label: 'All projects' }}
+  >
+    <ProjectList projects={projects.slice(0, HOME_PROJECTS)} layout="grid" />
+  </Section>
+
+  <Section
+    id="wargames"
+    title="Wargames"
+    lead="Offensive security practice on intentionally vulnerable systems. Each write-up explains the vulnerability, the exploitation path and the defensive lesson."
+    more={{ href: '/wargames/', label: 'All write-ups' }}
+  >
+    <WargameList wargames={wargames} layout="table" />
+  </Section>
+
+  <Section
+    id="skills"
+    title="Skills"
+    lead="Every domain below links to the work that demonstrates it."
+  >
+    <h3 class="mono sub sub--first">Coverage</h3>
+    <Coverage rows={coverage} />
+
+    <h3 class="mono sub">Skills and tools</h3>
+    <table class="spec-table skills">
+      <tbody>
+        {
+          skills.map((group) => (
+            <tr>
+              <th scope="row">{group.label}</th>
+              <td>
+                <ul class="skill-list">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="background" title="Background">
+    <div class="timeline">
+      <div>
+        <h3 class="mono sub sub--first">Education</h3>
+        <ul class="entries">
+          {
+            education.map((e) => (
+              <li>
+                <h4>{e.title}</h4>
+                <p class="place">{e.place}</p>
+                <ul class="tags" aria-label="Relevant subjects">
+                  {e.subjects.map((subject) => (
+                    <li>{subject}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono sub sub--first">Experience</h3>
+        <ul class="entries">
+          {
+            experience.map((e) => (
+              <li>
+                <h4>{e.title}</h4>
+                <p class="place">{e.place}</p>
+                <p class="detail">{e.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="mono sub">Languages</h3>
+        <p class="detail">{profile.languages}</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contact" title="Contact" lead="For roles, collaborations or questions about a write-up, email is the quickest way to reach me.">
+    <a class="email" href={`mailto:${profile.email}`}>
+      <span class="prompt" aria-hidden="true">&gt;</span>
+      <span class="email-text">{profile.email}</span><Arrow class="email-arrow" />
+    </a>
+
+    <ul class="contact-links">
+      <li>
+        <a href={profile.github} rel="me" class="panel">
+          <span class="mono label">GitHub</span>
+          <span>{shortUrl(profile.github)}</span>
+        </a>
+      </li>
+      <li>
+        <a href={profile.linkedin} rel="me" class="panel">
+          <span class="mono label">LinkedIn</span>
+          <span>{profile.linkedinHandle}</span>
+        </a>
+      </li>
+      <li>
+        <a href="/cv/" class="panel">
+          <span class="mono label">CV</span>
+          <span>One-page résumé, A4</span>
+        </a>
+      </li>
+    </ul>
+  </Section>
+</BaseLayout>
+
+<style>
+  .sub {
+    margin: 64px 0 20px;
+    color: var(--muted);
+  }
+
+  .sub--first {
+    margin-top: 0;
+  }
+
+  /* About */
+  .about {
+    display: grid;
+    gap: 28px;
+  }
+
+  @media (min-width: 900px) {
+    .about {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 56px;
+    }
+  }
+
+  .lede {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .body {
+    display: grid;
+    gap: 16px;
+    max-width: 64ch;
+    color: var(--muted);
+  }
+
+  .principles {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+
+  .principles li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 20px 22px 22px;
+  }
+
+  .principles h4 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  .principles p {
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  /* Skills: the coverage panel's top edge replaces the table's top border. */
+  .skills th {
+    width: 30%;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    list-style: none;
+  }
+
+  .skill-list li {
+    font-size: 0.97rem;
+  }
+
+  /* The separator trails each item, so a wrapped line never starts with one. */
+  .skill-list li:not(:last-child)::after {
+    content: '·';
+    display: inline-block;
+    margin: 0 0.55em;
+    color: var(--faint);
+  }
+
+  @media (max-width: 640px) {
+    .skills th,
+    .skills td {
+      display: block;
+      width: auto;
+    }
+
+    .skills td {
+      border-top: 0;
+      padding-top: 0;
+      padding-bottom: 14px;
+    }
+  }
+
+  /* Background */
+  .timeline {
+    display: grid;
+    gap: 56px;
+  }
+
+  @media (min-width: 860px) {
+    .timeline {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 56px;
+    }
+  }
+
+  .entries {
+    list-style: none;
+    display: grid;
+    gap: 28px;
+  }
+
+  .entries > li {
+    display: grid;
+    gap: 6px;
+    padding: 18px 0 0 20px;
+    border-left: 1px solid var(--line-strong);
+    position: relative;
+  }
+
+  /* Timeline node on the rule. */
+  .entries > li::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 24px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+  }
+
+  .entries h4 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .place {
+    color: var(--accent-text);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  .detail {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Contact */
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 100%;
+    font-size: clamp(1.35rem, 4.6vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    line-height: 1.2;
+  }
+
+  .email-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .email .prompt {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--accent-text);
+  }
+
+  .email :global(.email-arrow) {
+    color: var(--accent-text);
+  }
+
+  .contact-links {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  @media (min-width: 760px) {
+    .contact-links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  .contact-links a {
+    display: grid;
+    gap: 4px;
+    padding: 16px 20px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .contact-links a:hover {
+    border-color: var(--accent-line);
+    color: var(--ink);
+  }
+
+  .label {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+</style>

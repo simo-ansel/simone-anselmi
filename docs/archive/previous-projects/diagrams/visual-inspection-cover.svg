@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" class="dg" role="img" aria-label="Schematic of patch-level anomaly localization: a hex nut on a grid of image patches, with the patches around a scratch marked and outlined by contour lines; its image score is above the decision threshold.">
+  <path class="grid" d="M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M840 0V600M880 0V600M920 0V600M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960M0 560H960"/>
+  <text class="t-md t-caps t-muted" x="160" y="100"><tspan class="t-signal">01</tspan>  TEST IMAGE · PATCH GRID</text>
+  <text class="t-md t-caps t-muted" x="700" y="100"><tspan class="t-signal">02</tspan>  IMAGE SCORE</text>
+  <rect class="box" x="160" y="120" width="360" height="360"/>
+  <!-- Hex nut, top view -->
+  <path class="fill-surface" d="M490 300L415 429.9L265 429.9L190 300L265 170.1L415 170.1Z"/>
+  <path class="ln" d="M490 300L415 429.9L265 429.9L190 300L265 170.1L415 170.1Z"/>
+  <circle class="ln-faint" cx="340" cy="300" r="128"/>
+  <circle class="ln-faint dash" cx="340" cy="300" r="74"/>
+  <circle class="box" cx="340" cy="300" r="62"/>
+  <!-- Patches flagged around the defect -->
+  <rect class="fill-wash" x="360" y="200" width="40" height="40"/>
+  <rect class="fill-wash" x="400" y="200" width="40" height="40"/>
+  <rect class="fill-wash" x="360" y="240" width="40" height="40"/>
+  <rect class="fill-wash" x="400" y="240" width="40" height="40"/>
+  <rect class="fill-wash" x="400" y="160" width="40" height="40"/>
+  <path class="ln-soft" d="M200 120V480M240 120V480M280 120V480M320 120V480M360 120V480M400 120V480M440 120V480M480 120V480M160 160H520M160 200H520M160 240H520M160 280H520M160 320H520M160 360H520M160 400H520M160 440H520"/>
+  <!-- Scratch and anomaly contours -->
+  <path class="ln" d="M394 250L404 241L409 244L418 232L428 226" style="stroke-width:2"/>
+  <ellipse class="ln-signal" cx="411" cy="238" rx="26" ry="15" transform="rotate(-36 411 238)" opacity="1"/>
+  <ellipse class="ln-signal" cx="411" cy="238" rx="46" ry="30" transform="rotate(-36 411 238)" opacity="0.7"/>
+  <ellipse class="ln-signal dash" cx="411" cy="238" rx="70" ry="48" transform="rotate(-36 411 238)" opacity="0.55"/>
+  <path class="ln-faint" d="M468 196L548 164"/>
+  <text class="t-caps t-muted" x="554" y="168">ANOMALY MAP</text>
+  <rect class="ln" x="160" y="120" width="360" height="360"/>
+  <!-- Image score against the threshold -->
+  <rect class="box" x="700" y="120" width="36" height="360"/>
+  <rect class="fill-strong" x="700" y="172" width="36" height="308"/>
+  <path class="ln-faint" d="M700 180L708 172M700 188L716 172M700 196L724 172M700 204L732 172M700 212L736 176M700 220L736 184M700 228L736 192M700 236L736 200M700 244L736 208M700 252L736 216M700 260L736 224M700 268L736 232M700 276L736 240M700 284L736 248M700 292L736 256M700 300L736 264M700 308L736 272M700 316L736 280M700 324L736 288M700 332L736 296M700 340L736 304M700 348L736 312M700 356L736 320M700 364L736 328M700 372L736 336M700 380L736 344M700 388L736 352M700 396L736 360M700 404L736 368M700 412L736 376M700 420L736 384M700 428L736 392M700 436L736 400M700 444L736 408M700 452L736 416M700 460L736 424M700 468L736 432M700 476L736 440M704 480L736 448M712 480L736 456M720 480L736 464M728 480L736 472"/>
+  <path class="ln" d="M700 172H736" style="stroke-width:2"/>
+  <rect class="ln" x="700" y="120" width="36" height="360"/>
+  <path class="ln-signal dash" d="M692 300H744"/>
+  <text class="t-caps t-muted" x="758" y="305">THRESHOLD</text>
+  <text class="t-caps" x="758" y="206">SCORE</text>
+  <path class="ln-signal" d="M736 172L783 172"/>
+  <path class="fill-signal" d="M790 172L783 175.6L783 168.4Z"/>
+  <rect class="box-signal" x="790" y="148" width="110" height="48"/>
+  <text class="t-sans t-lg t-signal" x="845" y="178" text-anchor="middle">DEFECT</text>
+  <text class="t-label" x="718" y="506" text-anchor="middle">0</text>
+</svg>

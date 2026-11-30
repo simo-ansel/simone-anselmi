@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" class="dg" role="img" aria-label="Proposed architecture. Fitting uses defect-free images only: a frozen pretrained backbone extracts patch features from mid-level layers, which build the normal model, a memory bank or per-patch Gaussian statistics, and held-out good images calibrate the threshold. Inspection runs every new image through the same backbone and layers, measures each patch's distance from the normal model, and compares the maximum of the anomaly map with the threshold, returning a score, a decision and a heatmap.">
+  <text class="t-label" x="6" y="18">FIT · DEFECT-FREE IMAGES ONLY</text>
+  <rect class="box" x="6" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="56" text-anchor="middle">Good images</text>
+  <text class="t-sub" x="68" y="72" text-anchor="middle">train split only</text>
+  <rect class="box" x="162" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="56" text-anchor="middle">Backbone</text>
+  <text class="t-sub" x="224" y="72" text-anchor="middle">frozen, ImageNet</text>
+  <rect class="box" x="318" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="56" text-anchor="middle">Patch features</text>
+  <text class="t-sub" x="380" y="72" text-anchor="middle">mid-level layers</text>
+  <rect class="box-signal" x="474" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="56" text-anchor="middle">Normal model</text>
+  <text class="t-sub" x="536" y="72" text-anchor="middle">bank or Gaussian</text>
+  <rect class="box" x="630" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="56" text-anchor="middle">Calibrate</text>
+  <text class="t-sub" x="692" y="72" text-anchor="middle">held-out good</text>
+  <path class="ln" d="M130 59L155 59"/>
+  <path class="fill-ink" d="M162 59L155 62.6L155 55.4Z"/>
+  <path class="ln" d="M286 59L311 59"/>
+  <path class="fill-ink" d="M318 59L311 62.6L311 55.4Z"/>
+  <path class="ln" d="M442 59L467 59"/>
+  <path class="fill-ink" d="M474 59L467 62.6L467 55.4Z"/>
+  <path class="ln" d="M598 59L623 59"/>
+  <path class="fill-ink" d="M630 59L623 62.6L623 55.4Z"/>
+  <text class="t-label" x="6" y="146">INSPECT · EVERY NEW IMAGE</text>
+  <path class="ln-faint dash" d="M224.0 88V158"/>
+  <text class="t-sub" x="232" y="126">same weights</text>
+  <path class="ln" d="M536 88L536 151"/>
+  <path class="fill-ink" d="M536 158L532.4 151L539.6 151Z"/>
+  <text class="t-sub" x="544" y="126">compare</text>
+  <path class="ln" d="M692 88L692 151"/>
+  <path class="fill-ink" d="M692 158L688.4 151L695.6 151Z"/>
+  <text class="t-sub" x="684" y="126" text-anchor="end">threshold</text>
+  <rect class="box" x="6" y="158" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="184" text-anchor="middle">Test image</text>
+  <text class="t-sub" x="68" y="200" text-anchor="middle">one category</text>
+  <rect class="box" x="162" y="158" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="184" text-anchor="middle">Backbone</text>
+  <text class="t-sub" x="224" y="200" text-anchor="middle">same weights</text>
+  <rect class="box" x="318" y="158" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="184" text-anchor="middle">Patch features</text>
+  <text class="t-sub" x="380" y="200" text-anchor="middle">same layers</text>
+  <rect class="box" x="474" y="158" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="184" text-anchor="middle">Distance</text>
+  <text class="t-sub" x="536" y="200" text-anchor="middle">patch to normal</text>
+  <rect class="box" x="630" y="158" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="184" text-anchor="middle">Decision</text>
+  <text class="t-sub" x="692" y="200" text-anchor="middle">max vs threshold</text>
+  <path class="ln" d="M130 187L155 187"/>
+  <path class="fill-ink" d="M162 187L155 190.6L155 183.4Z"/>
+  <path class="ln" d="M286 187L311 187"/>
+  <path class="fill-ink" d="M318 187L311 190.6L311 183.4Z"/>
+  <path class="ln" d="M442 187L467 187"/>
+  <path class="fill-ink" d="M474 187L467 190.6L467 183.4Z"/>
+  <path class="ln" d="M598 187L623 187"/>
+  <path class="fill-ink" d="M630 187L623 190.6L623 183.4Z"/>
+  <path class="ln" d="M692 216L692 233"/>
+  <path class="fill-ink" d="M692 240L688.4 233L695.6 233Z"/>
+  <text class="t-sub" x="754" y="258" text-anchor="end">score · decision · heatmap</text>
+</svg>

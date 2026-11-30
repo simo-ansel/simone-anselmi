@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Security tools by Simone Anselmi: Linux server hardening and security monitoring, each documented as a case study with its threat model, design decisions and verification."
+>
+  <PageHead
+    path="projects"
+    title="Projects"
+    lead="Security tools built end to end. Each case study covers the threat the tool addresses, the design decisions behind it and how it is verified."
+  />
+  <div class="wrap">
+    <ProjectList projects={projects} layout="rows" titleTag="h2" />
+  </div>
+</BaseLayout>

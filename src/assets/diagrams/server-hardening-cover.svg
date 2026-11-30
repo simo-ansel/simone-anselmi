@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" class="dg" role="img" aria-label="Control flow of the hardening tool: preflight checks, a backup of every file, validation and only then the change. Without an SSH key the tool stops and explains; an invalid configuration is restored from the backup; rollback restores the previous state. Audit mode runs the same checks without changing anything.">
+  <path class="grid" d="M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M840 0V600M880 0V600M920 0V600M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960M0 560H960"/>
+  <g transform="translate(0 -28)">
+  <!-- Audit mode: the same checks, read-only -->
+  <rect class="box-ghost" x="85" y="150" width="790" height="46"/>
+  <text class="t-caps t-muted" x="101" y="179">AUDIT MODE · SAME CHECKS, NO CHANGES</text>
+  <path class="ln-faint dash" d="M165.0 196V256"/>
+  <path class="ln-faint dash" d="M375.0 196V256"/>
+  <path class="ln-faint dash" d="M585.0 196V256"/>
+  <path class="ln-faint dash" d="M795.0 196V256"/>
+  <!-- Apply path -->
+  <rect class="box" x="85" y="256" width="160" height="64"/>
+  <text class="t-sans t-lg" x="165" y="284" text-anchor="middle">Preflight</text>
+  <text class="t-caps t-muted" x="165" y="304" text-anchor="middle">SSH KEY PRESENT?</text>
+  <rect class="box" x="295" y="256" width="160" height="64"/>
+  <text class="t-sans t-lg" x="375" y="284" text-anchor="middle">Backup</text>
+  <text class="t-caps t-muted" x="375" y="304" text-anchor="middle">EVERY FILE, FIRST</text>
+  <rect class="box" x="505" y="256" width="160" height="64"/>
+  <text class="t-sans t-lg" x="585" y="284" text-anchor="middle">Validate</text>
+  <text class="t-caps t-muted" x="585" y="304" text-anchor="middle">SSHD -T, SSH PORT</text>
+  <rect class="box" x="715" y="256" width="160" height="64"/>
+  <text class="t-sans t-lg" x="795" y="284" text-anchor="middle">Apply</text>
+  <text class="t-caps t-muted" x="795" y="304" text-anchor="middle">ONLY WHEN VALID</text>
+  <path class="ln" d="M245 288L288 288"/>
+  <path class="fill-ink" d="M295 288L288 291.6L288 284.4Z"/>
+  <path class="ln" d="M455 288L498 288"/>
+  <path class="fill-ink" d="M505 288L498 291.6L498 284.4Z"/>
+  <path class="ln" d="M665 288L708 288"/>
+  <path class="fill-ink" d="M715 288L708 291.6L708 284.4Z"/>
+  <!-- Safety branches -->
+  <path class="ln-faint" d="M165 320L165 383"/>
+  <path class="fill-faint" d="M165 390L161.4 383L168.6 383Z"/>
+  <text class="t-label" x="177" y="362">NO KEY</text>
+  <rect class="box-ghost" x="85" y="390" width="160" height="44"/>
+  <text class="t-caps t-muted" x="165" y="417" text-anchor="middle">STOP + EXPLAIN</text>
+  <path class="ln-signal" d="M585 320L585 460L395 460L395 327"/>
+  <path class="fill-signal" d="M395 320L398.6 327L391.4 327Z"/>
+  <text class="t-caps t-signal" x="490" y="452" text-anchor="middle">INVALID · RESTORE</text>
+  <path class="ln-signal dash" d="M795 320L795 510L355 510L355 327"/>
+  <path class="fill-signal" d="M355 320L358.6 327L351.4 327Z"/>
+  <text class="t-caps t-signal" x="585" y="502" text-anchor="middle">--ROLLBACK · PREVIOUS STATE</text>
+  </g>
+</svg>

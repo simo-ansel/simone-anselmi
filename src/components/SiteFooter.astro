@@ -1,0 +1,72 @@
+---
+import { profile } from '../data/profile';
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="identity">
+      <p class="name">{profile.name}</p>
+      <p class="mono muted">{profile.role}</p>
+    </div>
+    <ul class="mono links">
+      <li><a href={`mailto:${profile.email}`}>Email</a></li>
+      <li><a href={profile.github} rel="me">GitHub</a></li>
+      <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href="/cv/">CV</a></li>
+    </ul>
+  </div>
+  <div class="wrap note">
+    <p class="mono">Static site · no cookies · no trackers</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--section-gap);
+    border-top: 1px solid var(--line);
+    background: var(--bg-elev);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 40px 28px;
+  }
+
+  .name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--accent-text);
+  }
+
+  .note {
+    padding-bottom: 28px;
+    color: var(--faint);
+  }
+
+  .note .mono {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.68rem;
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+// Project cards shared by the home page (`grid`) and the projects page (`rows`).
+// Each card is fully clickable through a stretched title link, so the accessible name of
+// the link stays short (the project title).
+import ProjectVisual from './ProjectVisual.astro';
+import Arrow from './Arrow.astro';
+import { reference, type Project } from '../lib/content';
+
+interface Props {
+  projects: Project[];
+  layout?: 'grid' | 'rows';
+  /** Heading level of each project title, to fit the page outline. */
+  titleTag?: 'h2' | 'h3';
+}
+
+const { projects, layout = 'grid', titleTag: Title = 'h3' } = Astro.props;
+const tagLimit = layout === 'grid' ? 5 : 8;
+---
+
+<ol class:list={['projects', `projects--${layout}`]}>
+  {
+    projects.map((project, i) => (
+      <li class="card panel">
+        <ProjectVisual project={project} variant="thumb" />
+        <div class="body">
+          <p class="meta">
+            <span class="ref">{reference('PRJ', i)}</span>
+            <span class="mono category">{project.data.category}</span>
+            {project.data.draft && <span class="badge">Draft</span>}
+          </p>
+          <Title class="title">
+            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          </Title>
+          <p class="summary">{project.data.summary}</p>
+          {project.data.highlights.length > 0 && (
+            <ul class="highlights">
+              {project.data.highlights.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          <ul class="tags" aria-label="Stack">
+            {project.data.stack.slice(0, tagLimit).map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <span class="mono cta" aria-hidden="true">
+            Case study <Arrow />
+          </span>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .projects {
+    list-style: none;
+    display: grid;
+    gap: 24px;
+  }
+
+  .projects--grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s var(--ease),
+      box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent-line);
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .card:focus-within {
+    border-color: var(--accent-line);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    padding: 22px 24px 24px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  .category {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+
+  .title {
+    font-size: 1.4rem;
+    letter-spacing: -0.025em;
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  /* Stretched link: the whole card is the click target. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .summary {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  .highlights {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 0.92rem;
+  }
+
+  .highlights li {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .highlights li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 8px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .tags {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-text);
+    font-size: 0.72rem;
+  }
+
+  /* Rows: visual beside the text on wide screens. */
+  @media (min-width: 860px) {
+    .projects--rows .card {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    .projects--rows .card :global(.visual--thumb) {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 320px;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .projects--rows .body {
+      padding: 32px 36px;
+    }
+
+    .projects--rows .title {
+      font-size: 1.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+// Long-form text rendered from Markdown (case studies and write-ups). The rendered HTML passes
+// through inlineDiagrams(), which turns `<figure data-diagram="…">` markers into inline SVG figures.
+import { inlineDiagrams } from '../lib/diagrams';
+
+const html = inlineDiagrams(await Astro.slots.render('default'));
+---
+
+<div class="prose" set:html={html} />
+
+<style>
+  /* Text keeps a comfortable measure; figures, tables and code use the full column width. */
+  .prose {
+    min-width: 0;
+    counter-reset: section;
+  }
+
+  .prose > :global(*:not(.diagram):not(table):not(pre)) {
+    max-width: 72ch;
+  }
+
+  /* Numbered sections, matching the contents list in the sidebar. */
+  .prose :global(h2) {
+    counter-increment: section;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 64px 0 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-strong);
+    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+    letter-spacing: -0.025em;
+  }
+
+  .prose :global(h2)::before {
+    content: counter(section, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+    transform: translateY(-0.2em);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(h3) {
+    margin: 36px 0 10px;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(table),
+  .prose :global(pre),
+  .prose :global(blockquote) {
+    margin-bottom: 18px;
+  }
+
+  .prose :global(p),
+  .prose :global(li) {
+    color: color-mix(in srgb, var(--ink) 86%, var(--muted));
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .prose :global(a) {
+    text-decoration-color: var(--accent-line);
+  }
+
+  .prose :global(ul) {
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .prose :global(ul > li) {
+    position: relative;
+    padding-left: 22px;
+  }
+
+  .prose :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 9px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  .prose :global(ol) {
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 14px;
+  }
+
+  .prose :global(ol > li) {
+    counter-increment: step;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .prose :global(ol > li)::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.22em;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+
+  /* Phones: wide tables scroll sideways. Larger screens: tables span the column. */
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    display: block;
+    overflow-x: auto;
+  }
+
+  @media (min-width: 640px) {
+    .prose :global(table) {
+      display: table;
+    }
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 18px 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom-color: var(--line-strong);
+    white-space: nowrap;
+  }
+
+  .prose :global(td:first-child) {
+    color: var(--ink);
+  }
+
+  .prose :global(td code) {
+    white-space: nowrap;
+  }
+
+  /* Code blocks: Shiki colours the tokens; the frame follows the site palette. */
+  .prose :global(pre) {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--bg-elev) !important;
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  /* Callout: notes, scope and caveats. */
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent-wash);
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(.diagram) {
+    margin: 32px 0 36px;
+  }
+
+  .prose :global(.diagram-canvas) {
+    padding: clamp(12px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    overflow-x: auto;
+  }
+
+  /* Diagrams keep a readable size on phones and scroll sideways instead of shrinking. */
+  .prose :global(.diagram-canvas .dg) {
+    min-width: 600px;
+  }
+
+  @media (min-width: 640px) {
+    .prose :global(.diagram-canvas .dg) {
+      min-width: 0;
+    }
+  }
+</style>

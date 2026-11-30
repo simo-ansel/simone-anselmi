@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" class="dg" role="img" aria-label="Schematic of the planned benchmark: a model graph runs in PyTorch FP32 and is exported to ONNX for ONNX Runtime in FP32 and INT8. Each configuration has a row in a results matrix whose cells are empty, awaiting measurement; a schematic latency distribution explains the p50 and p95 markers.">
+  <path class="grid" d="M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M840 0V600M880 0V600M920 0V600M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960M0 560H960"/>
+  <text class="t-md t-caps t-muted" x="60" y="110"><tspan class="t-signal">01</tspan>  EXPORT</text>
+  <text class="t-md t-caps t-muted" x="360" y="110"><tspan class="t-signal">02</tspan>  RUN</text>
+  <text class="t-md t-caps t-muted" x="594" y="110"><tspan class="t-signal">03</tspan>  MEASURE</text>
+  <!-- Model graph -->
+  <rect class="box-ghost" x="46" y="136" width="168" height="374"/>
+  <rect class="box-soft" x="60" y="150" width="140" height="30"/>
+  <text class="t-caps" x="130" y="170" text-anchor="middle">INPUT</text>
+  <path class="ln" d="M130.0 180V194"/>
+  <rect class="box" x="60" y="194" width="140" height="30"/>
+  <text class="t-caps" x="130" y="214" text-anchor="middle">CONV</text>
+  <path class="ln" d="M130.0 224V238"/>
+  <rect class="box" x="60" y="238" width="140" height="30"/>
+  <text class="t-caps" x="130" y="258" text-anchor="middle">BATCHNORM</text>
+  <path class="ln" d="M130.0 268V282"/>
+  <rect class="box" x="60" y="282" width="140" height="30"/>
+  <text class="t-caps" x="130" y="302" text-anchor="middle">RELU</text>
+  <path class="ln" d="M130.0 312V326"/>
+  <text class="t-md t-muted" x="130" y="346" text-anchor="middle">· · ·</text>
+  <path class="ln" d="M130.0 356V370"/>
+  <rect class="box" x="60" y="370" width="140" height="30"/>
+  <text class="t-caps" x="130" y="390" text-anchor="middle">POOL</text>
+  <path class="ln" d="M130.0 400V414"/>
+  <rect class="box" x="60" y="414" width="140" height="30"/>
+  <text class="t-caps" x="130" y="434" text-anchor="middle">LINEAR</text>
+  <path class="ln" d="M130.0 444V458"/>
+  <rect class="box-soft" x="60" y="458" width="140" height="30"/>
+  <text class="t-caps" x="130" y="478" text-anchor="middle">OUTPUT</text>
+  <!-- Execution configurations -->
+  <path class="ln" d="M214 174L353 174"/>
+  <path class="fill-ink" d="M360 174L353 177.6L353 170.4Z"/>
+  <text class="t-label" x="240" y="166">EAGER</text>
+  <rect class="box-ink" x="236" y="276" width="80" height="48"/>
+  <text class="t-sans t-md t-paper" x="276" y="305" text-anchor="middle">ONNX</text>
+  <path class="ln" d="M214 300L229 300"/>
+  <path class="fill-ink" d="M236 300L229 303.6L229 296.4Z"/>
+  <path class="ln" d="M316 300L353 300"/>
+  <path class="fill-ink" d="M360 300L353 303.6L353 296.4Z"/>
+  <path class="ln" d="M276 324L276 412L353 412"/>
+  <path class="fill-ink" d="M360 412L353 415.6L353 408.4Z"/>
+  <text class="t-label" x="288" y="380">QUANTIZE</text>
+  <rect class="box" x="360" y="150" width="180" height="48"/>
+  <text class="t-md t-caps" x="450" y="179" text-anchor="middle">PYTORCH · FP32</text>
+  <rect class="box" x="360" y="276" width="180" height="48"/>
+  <text class="t-md t-caps" x="450" y="305" text-anchor="middle">ORT · FP32</text>
+  <rect class="box" x="360" y="388" width="180" height="48"/>
+  <text class="t-md t-caps" x="450" y="417" text-anchor="middle">ORT · INT8</text>
+  <!-- Results matrix: empty until measured -->
+  <text class="t-label" x="617" y="140" text-anchor="middle">SIZE</text>
+  <text class="t-label" x="669" y="140" text-anchor="middle">MEM</text>
+  <text class="t-label" x="721" y="140" text-anchor="middle">P50</text>
+  <text class="t-label" x="773" y="140" text-anchor="middle">P95</text>
+  <text class="t-label" x="825" y="140" text-anchor="middle">QPS</text>
+  <text class="t-label" x="877" y="140" text-anchor="middle">ACC</text>
+  <path class="ln-faint" d="M540 174H586"/>
+  <rect class="box-soft" x="594" y="158" width="46" height="32"/>
+  <text class="t-muted" x="617" y="179" text-anchor="middle">—</text>
+  <rect class="box-soft" x="646" y="158" width="46" height="32"/>
+  <text class="t-muted" x="669" y="179" text-anchor="middle">—</text>
+  <rect class="box-soft" x="698" y="158" width="46" height="32"/>
+  <text class="t-muted" x="721" y="179" text-anchor="middle">—</text>
+  <rect class="box-soft" x="750" y="158" width="46" height="32"/>
+  <text class="t-muted" x="773" y="179" text-anchor="middle">—</text>
+  <rect class="box-soft" x="802" y="158" width="46" height="32"/>
+  <text class="t-muted" x="825" y="179" text-anchor="middle">—</text>
+  <rect class="box-soft" x="854" y="158" width="46" height="32"/>
+  <text class="t-muted" x="877" y="179" text-anchor="middle">—</text>
+  <path class="ln-faint" d="M540 300H586"/>
+  <rect class="box-soft" x="594" y="284" width="46" height="32"/>
+  <text class="t-muted" x="617" y="305" text-anchor="middle">—</text>
+  <rect class="box-soft" x="646" y="284" width="46" height="32"/>
+  <text class="t-muted" x="669" y="305" text-anchor="middle">—</text>
+  <rect class="box-soft" x="698" y="284" width="46" height="32"/>
+  <text class="t-muted" x="721" y="305" text-anchor="middle">—</text>
+  <rect class="box-soft" x="750" y="284" width="46" height="32"/>
+  <text class="t-muted" x="773" y="305" text-anchor="middle">—</text>
+  <rect class="box-soft" x="802" y="284" width="46" height="32"/>
+  <text class="t-muted" x="825" y="305" text-anchor="middle">—</text>
+  <rect class="box-soft" x="854" y="284" width="46" height="32"/>
+  <text class="t-muted" x="877" y="305" text-anchor="middle">—</text>
+  <path class="ln-faint" d="M540 412H586"/>
+  <rect class="box-soft" x="594" y="396" width="46" height="32"/>
+  <text class="t-muted" x="617" y="417" text-anchor="middle">—</text>
+  <rect class="box-soft" x="646" y="396" width="46" height="32"/>
+  <text class="t-muted" x="669" y="417" text-anchor="middle">—</text>
+  <rect class="box-soft" x="698" y="396" width="46" height="32"/>
+  <text class="t-muted" x="721" y="417" text-anchor="middle">—</text>
+  <rect class="box-soft" x="750" y="396" width="46" height="32"/>
+  <text class="t-muted" x="773" y="417" text-anchor="middle">—</text>
+  <rect class="box-soft" x="802" y="396" width="46" height="32"/>
+  <text class="t-muted" x="825" y="417" text-anchor="middle">—</text>
+  <rect class="box-soft" x="854" y="396" width="46" height="32"/>
+  <text class="t-muted" x="877" y="417" text-anchor="middle">—</text>
+  <!-- Schematic latency distribution -->
+  <rect class="fill-faint" x="594" y="535" width="14" height="5" opacity="0.55"/>
+  <rect class="fill-faint" x="611" y="524" width="14" height="16" opacity="0.55"/>
+  <rect class="fill-faint" x="628" y="510" width="14" height="30" opacity="0.55"/>
+  <rect class="fill-faint" x="645" y="498" width="14" height="42" opacity="0.55"/>
+  <rect class="fill-faint" x="662" y="494" width="14" height="46" opacity="0.55"/>
+  <rect class="fill-faint" x="679" y="499" width="14" height="41" opacity="0.55"/>
+  <rect class="fill-faint" x="696" y="506" width="14" height="34" opacity="0.55"/>
+  <rect class="fill-faint" x="713" y="513" width="14" height="27" opacity="0.55"/>
+  <rect class="fill-faint" x="730" y="519" width="14" height="21" opacity="0.55"/>
+  <rect class="fill-faint" x="747" y="524" width="14" height="16" opacity="0.55"/>
+  <rect class="fill-faint" x="764" y="528" width="14" height="12" opacity="0.55"/>
+  <rect class="fill-faint" x="781" y="531" width="14" height="9" opacity="0.55"/>
+  <rect class="fill-faint" x="798" y="533" width="14" height="7" opacity="0.55"/>
+  <rect class="fill-faint" x="815" y="535" width="14" height="5" opacity="0.55"/>
+  <rect class="fill-faint" x="832" y="536" width="14" height="4" opacity="0.55"/>
+  <rect class="fill-faint" x="849" y="537" width="14" height="3" opacity="0.55"/>
+  <rect class="fill-faint" x="866" y="538" width="14" height="2" opacity="0.55"/>
+  <rect class="fill-faint" x="883" y="538" width="14" height="2" opacity="0.55"/>
+  <path class="ln" d="M590 540H900"/>
+  <path class="ln" d="M686 478V540"/>
+  <path class="ln-signal" d="M805 478V540"/>
+  <text class="t-label" x="686" y="472" text-anchor="middle">P50</text>
+  <text class="t-label t-signal" x="805" y="472" text-anchor="middle">P95</text>
+  <text class="t-label" x="594" y="562">LATENCY DISTRIBUTION · SCHEMATIC</text>
+</svg>

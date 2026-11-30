@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" class="dg" role="img" aria-label="Proposed architecture. Build, offline: a PyTorch model from the other projects is exported to ONNX, validated with the checker and a numerical comparison, optimized with graph fusion and quantization, and stored as a versioned ONNX file. Serve, online: concurrent HTTP clients reach FastAPI, which validates requests and answers 503 when the queue is full; a batcher groups requests by maximum size and wait; workers run inference off the event loop on an ONNX Runtime session on CPU or CUDA. Responses return to the clients with metrics and logs. A benchmark harness measures runtime-only latency, end-to-end HTTP latency, behaviour under load and accuracy.">
+  <text class="t-label" x="6" y="18">BUILD · OFFLINE</text>
+  <rect class="box" x="6" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="56" text-anchor="middle">PyTorch model</text>
+  <text class="t-sub" x="68" y="72" text-anchor="middle">source projects</text>
+  <rect class="box" x="162" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="56" text-anchor="middle">Export</text>
+  <text class="t-sub" x="224" y="72" text-anchor="middle">to ONNX</text>
+  <rect class="box" x="318" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="56" text-anchor="middle">Validate</text>
+  <text class="t-sub" x="380" y="72" text-anchor="middle">check + compare</text>
+  <rect class="box" x="474" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="56" text-anchor="middle">Optimize</text>
+  <text class="t-sub" x="536" y="72" text-anchor="middle">quantize, fuse</text>
+  <rect class="box-signal" x="630" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="56" text-anchor="middle">Model store</text>
+  <text class="t-sub" x="692" y="72" text-anchor="middle">versioned .onnx</text>
+  <path class="ln" d="M130 59L155 59"/>
+  <path class="fill-ink" d="M162 59L155 62.6L155 55.4Z"/>
+  <path class="ln" d="M286 59L311 59"/>
+  <path class="fill-ink" d="M318 59L311 62.6L311 55.4Z"/>
+  <path class="ln" d="M442 59L467 59"/>
+  <path class="fill-ink" d="M474 59L467 62.6L467 55.4Z"/>
+  <path class="ln" d="M598 59L623 59"/>
+  <path class="fill-ink" d="M630 59L623 62.6L623 55.4Z"/>
+  <text class="t-label" x="6" y="158">SERVE · ONLINE</text>
+  <path class="ln" d="M692 88L692 163"/>
+  <path class="fill-ink" d="M692 170L688.4 163L695.6 163Z"/>
+  <text class="t-sub" x="700" y="132">load</text>
+  <rect class="box" x="6" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="196" text-anchor="middle">Clients</text>
+  <text class="t-sub" x="68" y="212" text-anchor="middle">concurrent HTTP</text>
+  <rect class="box" x="162" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="196" text-anchor="middle">FastAPI</text>
+  <text class="t-sub" x="224" y="212" text-anchor="middle">validate, 503</text>
+  <rect class="box" x="318" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="196" text-anchor="middle">Batcher</text>
+  <text class="t-sub" x="380" y="212" text-anchor="middle">max size, wait</text>
+  <rect class="box" x="474" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="196" text-anchor="middle">Workers</text>
+  <text class="t-sub" x="536" y="212" text-anchor="middle">off event loop</text>
+  <rect class="box" x="630" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="196" text-anchor="middle">ORT session</text>
+  <text class="t-sub" x="692" y="212" text-anchor="middle">CPU or CUDA</text>
+  <path class="ln" d="M130 199L155 199"/>
+  <path class="fill-ink" d="M162 199L155 202.6L155 195.4Z"/>
+  <path class="ln" d="M286 199L311 199"/>
+  <path class="fill-ink" d="M318 199L311 202.6L311 195.4Z"/>
+  <path class="ln" d="M442 199L467 199"/>
+  <path class="fill-ink" d="M474 199L467 202.6L467 195.4Z"/>
+  <path class="ln" d="M598 199L623 199"/>
+  <path class="fill-ink" d="M630 199L623 202.6L623 195.4Z"/>
+  <path class="ln" d="M692 228L692 252L68 252L68 235"/>
+  <path class="fill-ink" d="M68 228L71.6 235L64.4 235Z"/>
+  <text class="t-sub" x="380" y="246" text-anchor="middle">response · metrics · logs</text>
+  <rect class="box-ghost" x="6" y="282" width="748" height="56"/>
+  <text class="t-sans t-md" x="22" y="306">Benchmark harness</text>
+  <text class="t-sub" x="22" y="325">runtime only (C++, Python) · end-to-end HTTP · under load · accuracy · JSON and CSV results</text>
+</svg>

@@ -1,0 +1,174 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (1200 × 630), the preview shown when the site is shared.
+  It is not part of the site. To regenerate it after changing the name, role or headline:
+
+    python3 -m http.server 8000          # from the repository root (fonts load from node_modules)
+    firefox --headless --window-size=1200,630 --screenshot public/og-image.png \
+      http://localhost:8000/tools/og-image.html
+
+  Keep the text in sync with src/data/profile.ts.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Open Graph image</title>
+    <style>
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        font-weight: 400;
+        src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'IBM Plex Sans';
+        font-weight: 600;
+        src: url('../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-weight: 500;
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+      }
+
+      :root {
+        --bg: #0a0d11;
+        --surface: #11161d;
+        --ink: #e6ebf0;
+        --muted: #95a2ae;
+        --faint: #5f6b78;
+        --line: #1e2630;
+        --line-strong: #2e3946;
+        --accent: #3ee6a6;
+        --accent-text: #52eeb4;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'IBM Plex Sans', sans-serif;
+      }
+
+      body {
+        position: relative;
+        background-image:
+          radial-gradient(circle at 88% 8%, rgb(62 230 166 / 0.14), transparent 42%),
+          linear-gradient(rgb(230 235 240 / 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(230 235 240 / 0.04) 1px, transparent 1px);
+        background-size: auto, 48px 48px, 48px 48px;
+      }
+
+      .frame {
+        position: absolute;
+        inset: 56px 64px;
+      }
+
+      .mono {
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 21px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 5px rgb(62 230 166 / 0.14), 0 0 18px rgb(62 230 166 / 0.6);
+      }
+
+      .mark {
+        position: absolute;
+        top: -6px;
+        right: 0;
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border: 2px solid rgb(62 230 166 / 0.45);
+        border-radius: 8px;
+        background: rgb(62 230 166 / 0.08);
+        color: var(--accent-text);
+        font-size: 22px;
+      }
+
+      h1 {
+        margin-top: 40px;
+        font-size: 108px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+
+      .headline {
+        margin-top: 26px;
+        max-width: 820px;
+        font-size: 38px;
+        text-wrap: balance;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+
+      .prompt {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 26px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 21px;
+        color: var(--muted);
+      }
+
+      .prompt b {
+        color: var(--accent-text);
+        font-weight: 500;
+      }
+
+      .prompt .sep {
+        color: var(--faint);
+      }
+
+      .cursor {
+        width: 12px;
+        height: 24px;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="mono eyebrow"><span class="dot"></span>Cybersecurity · Computer Science</p>
+      <div class="mono mark">SA</div>
+      <h1>Simone Anselmi</h1>
+      <p class="headline">Securing Linux systems by understanding how they are attacked.</p>
+
+      <p class="mono prompt">
+        <b>$</b> hardening <span class="sep">·</span> monitoring <span class="sep">·</span> web <span class="sep">·</span>
+        exploitation <span class="sep">·</span> reversing <span class="sep">·</span> crypto <span class="cursor"></span>
+      </p>
+    </div>
+  </body>
+</html>

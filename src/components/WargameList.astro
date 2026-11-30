@@ -1,0 +1,254 @@
+---
+// Wargame write-ups as a compact scoreboard (`table`, home page) or as cards (`cards`,
+// wargames page). Rows and cards are fully clickable through a stretched title link.
+import Arrow from './Arrow.astro';
+import LevelStrip from './LevelStrip.astro';
+import { levelRange, reference, type Wargame } from '../lib/content';
+
+interface Props {
+  wargames: Wargame[];
+  layout?: 'table' | 'cards';
+  titleTag?: 'h3' | 'h4';
+  /** Index of the first entry, so references continue across platform groups. */
+  start?: number;
+}
+
+const { wargames, layout = 'table', titleTag: Title = 'h3', start = 0 } = Astro.props;
+---
+
+{
+  layout === 'table' ? (
+    <ol class="board">
+      {wargames.map((wargame, i) => (
+        <li class="row">
+          <span class="ref">{reference('WG', start + i)}</span>
+          <div class="name">
+            <Title class="title">
+              <a href={`/wargames/${wargame.id}/`}>{wargame.data.title}</a>
+              {wargame.data.draft && <span class="badge">Draft</span>}
+            </Title>
+            <p class="focus">{wargame.data.focus}</p>
+          </div>
+          <span class="mono platform">{wargame.data.platform}</span>
+          <div class="levels">
+            <LevelStrip levels={wargame.data.levels} />
+            <span class="mono range">{levelRange(wargame)}</span>
+          </div>
+          <Arrow class="go" />
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ol class="cards">
+      {wargames.map((wargame, i) => (
+        <li class="card panel">
+          <p class="meta">
+            <span class="ref">{reference('WG', start + i)}</span>
+            <span class="mono platform">{wargame.data.platform}</span>
+            <span class="mono range">{levelRange(wargame)}</span>
+            {wargame.data.draft && <span class="badge">Draft</span>}
+          </p>
+          <Title class="title">
+            <a href={`/wargames/${wargame.id}/`}>{wargame.data.title}</a>
+          </Title>
+          <p class="focus">{wargame.data.focus}</p>
+          <p class="summary">{wargame.data.summary}</p>
+          <ul class="tags tags--accent" aria-label="Techniques">
+            {wargame.data.techniques.slice(0, 5).map((technique) => (
+              <li>{technique}</li>
+            ))}
+          </ul>
+          <div class="foot">
+            <LevelStrip levels={wargame.data.levels} />
+            <span class="mono cta" aria-hidden="true">
+              Write-up <Arrow />
+            </span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  /* Scoreboard */
+  /* The section header's rule above acts as the board's top border. */
+  .board {
+    list-style: none;
+    margin-top: -24px;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 24px;
+    grid-template-areas:
+      'ref name go'
+      '. platform .'
+      '. levels .';
+    align-items: center;
+    gap: 8px 20px;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.15s ease;
+  }
+
+  .row:hover,
+  .row:focus-within {
+    background: var(--surface);
+  }
+
+  .row .ref {
+    grid-area: ref;
+  }
+
+  .row .name {
+    grid-area: name;
+  }
+
+  .row .platform {
+    grid-area: platform;
+  }
+
+  .row .levels {
+    grid-area: levels;
+  }
+
+  .row :global(.go) {
+    grid-area: go;
+    justify-self: end;
+    color: var(--faint);
+  }
+
+  .row:hover :global(.go) {
+    color: var(--accent-text);
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 860px) {
+    .row {
+      grid-template-columns: 64px minmax(0, 1.5fr) 130px minmax(0, 1.3fr) 24px;
+      grid-template-areas: 'ref name platform levels go';
+      padding: 20px 12px;
+    }
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .title a {
+    text-decoration: none;
+  }
+
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .focus {
+    margin-top: 2px;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .platform {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .levels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+  }
+
+  .range {
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Cards */
+  .cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 24px 20px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--accent-line);
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  }
+
+  .card .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  .card .title {
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  .card .focus {
+    margin-top: -6px;
+    color: var(--accent-text);
+    font-size: 0.92rem;
+  }
+
+  .summary {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .card .tags {
+    margin-top: 2px;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-text);
+    font-size: 0.72rem;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+// Arrow drawn as SVG. The → and ← characters are not in the IBM Plex subsets the site
+// loads, so as text they would be rendered with a fallback font of a different weight.
+interface Props {
+  direction?: 'right' | 'left';
+  class?: string;
+}
+
+const { direction = 'right', class: className } = Astro.props;
+---
+
+<svg
+  class:list={['arrow', { 'arrow--left': direction === 'left' }, className]}
+  viewBox="0 0 16 16"
+  aria-hidden="true"
+  focusable="false"
+>
+  {direction === 'right' ? <path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" /> : <path d="M14 8H2.5M7 3.5 2.5 8 7 12.5" />}
+</svg>

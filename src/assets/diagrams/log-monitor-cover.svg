@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" class="dg" role="img" aria-label="Pipeline of the log monitor: security sources such as SSH and PAM, sudo, cron, user changes, systemd units, the kernel, the firewall, auditd and SELinux or AppArmor are collected in one pass into pipe-separated records. The same records produce an HTML and text report and feed a threshold check that sends an email alert only above the limit.">
+  <path class="grid" d="M40 0V600M80 0V600M120 0V600M160 0V600M200 0V600M240 0V600M280 0V600M320 0V600M360 0V600M400 0V600M440 0V600M480 0V600M520 0V600M560 0V600M600 0V600M640 0V600M680 0V600M720 0V600M760 0V600M800 0V600M840 0V600M880 0V600M920 0V600M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960M0 320H960M0 360H960M0 400H960M0 440H960M0 480H960M0 520H960M0 560H960"/>
+  <text class="t-md t-caps t-muted" x="60" y="100"><tspan class="t-signal">01</tspan>  SOURCES</text>
+  <text class="t-md t-caps t-muted" x="300" y="100"><tspan class="t-signal">02</tspan>  COLLECT</text>
+  <text class="t-md t-caps t-muted" x="700" y="100"><tspan class="t-signal">03</tspan>  REPORT · ALERT</text>
+  <rect class="box-soft" x="60" y="124" width="180" height="30"/>
+  <text class="t-md" x="74" y="144">sshd · PAM</text>
+  <path class="ln-faint" d="M240 139.0H270"/>
+  <rect class="box-soft" x="60" y="164" width="180" height="30"/>
+  <text class="t-md" x="74" y="184">sudo</text>
+  <path class="ln-faint" d="M240 179.0H270"/>
+  <rect class="box-soft" x="60" y="204" width="180" height="30"/>
+  <text class="t-md" x="74" y="224">cron</text>
+  <path class="ln-faint" d="M240 219.0H270"/>
+  <rect class="box-soft" x="60" y="244" width="180" height="30"/>
+  <text class="t-md" x="74" y="264">users · groups</text>
+  <path class="ln-faint" d="M240 259.0H270"/>
+  <rect class="box-soft" x="60" y="284" width="180" height="30"/>
+  <text class="t-md" x="74" y="304">systemd units</text>
+  <path class="ln-faint" d="M240 299.0H270"/>
+  <rect class="box-soft" x="60" y="324" width="180" height="30"/>
+  <text class="t-md" x="74" y="344">kernel</text>
+  <path class="ln-faint" d="M240 339.0H270"/>
+  <rect class="box-soft" x="60" y="364" width="180" height="30"/>
+  <text class="t-md" x="74" y="384">firewall · Fail2Ban</text>
+  <path class="ln-faint" d="M240 379.0H270"/>
+  <rect class="box-soft" x="60" y="404" width="180" height="30"/>
+  <text class="t-md" x="74" y="424">auditd</text>
+  <path class="ln-faint" d="M240 419.0H270"/>
+  <rect class="box-soft" x="60" y="444" width="180" height="30"/>
+  <text class="t-md" x="74" y="464">SELinux · AppArmor</text>
+  <path class="ln-faint" d="M240 459.0H270"/>
+  <path class="ln" d="M270 139.0V459.0"/>
+  <path class="ln" d="M270 300L293 300"/>
+  <path class="fill-ink" d="M300 300L293 303.6L293 296.4Z"/>
+  <rect class="box" x="300" y="266" width="120" height="68"/>
+  <text class="t-sans t-lg" x="360" y="298" text-anchor="middle">Collect</text>
+  <text class="t-label" x="360" y="318" text-anchor="middle">ONE PASS</text>
+  <path class="ln" d="M420 300L463 300"/>
+  <path class="fill-ink" d="M470 300L463 303.6L463 296.4Z"/>
+  <!-- Pipe-separated intermediate records -->
+  <rect class="box" x="470" y="200" width="180" height="200"/>
+  <text class="t-label" x="486" y="226">RECORDS</text>
+  <rect class="fill-muted" x="486" y="250" width="28" height="5"/>
+  <path class="ln-faint" d="M517 246V259"/>
+  <rect class="fill-muted" x="520" y="250" width="20" height="5"/>
+  <path class="ln-faint" d="M543 246V259"/>
+  <rect class="fill-muted" x="546" y="250" width="34" height="5"/>
+  <path class="ln-faint" d="M583 246V259"/>
+  <rect class="fill-muted" x="586" y="250" width="40" height="5"/>
+  <rect class="fill-muted" x="486" y="274" width="24" height="5"/>
+  <path class="ln-faint" d="M513 270V283"/>
+  <rect class="fill-muted" x="516" y="274" width="24" height="5"/>
+  <path class="ln-faint" d="M543 270V283"/>
+  <rect class="fill-muted" x="546" y="274" width="26" height="5"/>
+  <path class="ln-faint" d="M575 270V283"/>
+  <rect class="fill-muted" x="578" y="274" width="46" height="5"/>
+  <rect class="fill-muted" x="486" y="298" width="30" height="5"/>
+  <path class="ln-faint" d="M519 294V307"/>
+  <rect class="fill-muted" x="522" y="298" width="16" height="5"/>
+  <path class="ln-faint" d="M541 294V307"/>
+  <rect class="fill-muted" x="544" y="298" width="38" height="5"/>
+  <path class="ln-faint" d="M585 294V307"/>
+  <rect class="fill-muted" x="588" y="298" width="34" height="5"/>
+  <rect class="fill-muted" x="486" y="322" width="22" height="5"/>
+  <path class="ln-faint" d="M511 318V331"/>
+  <rect class="fill-muted" x="514" y="322" width="22" height="5"/>
+  <path class="ln-faint" d="M539 318V331"/>
+  <rect class="fill-muted" x="542" y="322" width="32" height="5"/>
+  <path class="ln-faint" d="M577 318V331"/>
+  <rect class="fill-muted" x="580" y="322" width="44" height="5"/>
+  <rect class="fill-muted" x="486" y="346" width="28" height="5"/>
+  <path class="ln-faint" d="M517 342V355"/>
+  <rect class="fill-muted" x="520" y="346" width="18" height="5"/>
+  <path class="ln-faint" d="M541 342V355"/>
+  <rect class="fill-muted" x="544" y="346" width="24" height="5"/>
+  <path class="ln-faint" d="M571 342V355"/>
+  <rect class="fill-muted" x="574" y="346" width="48" height="5"/>
+  <rect class="fill-muted" x="486" y="370" width="24" height="5"/>
+  <path class="ln-faint" d="M513 366V379"/>
+  <rect class="fill-muted" x="516" y="370" width="24" height="5"/>
+  <path class="ln-faint" d="M543 366V379"/>
+  <rect class="fill-muted" x="546" y="370" width="36" height="5"/>
+  <path class="ln-faint" d="M585 366V379"/>
+  <rect class="fill-muted" x="588" y="370" width="30" height="5"/>
+  <!-- Outputs: report always, alert only above the limit -->
+  <path class="ln" d="M650 250L685 250L685 196L713 196"/>
+  <path class="fill-ink" d="M720 196L713 199.6L713 192.4Z"/>
+  <path class="box" d="M720 140H880L900 160V256H720Z"/>
+  <path class="ln" d="M880 140V160H900"/>
+  <rect class="fill-line" x="734" y="166" width="96" height="4"/>
+  <rect class="fill-line" x="734" y="180" width="120" height="4"/>
+  <rect class="fill-line" x="734" y="194" width="84" height="4"/>
+  <rect class="fill-line" x="734" y="208" width="132" height="4"/>
+  <rect class="fill-line" x="734" y="222" width="70" height="4"/>
+  <text class="t-label" x="810" y="278" text-anchor="middle">REPORT · HTML, TEXT</text>
+  <path class="ln" d="M650 350L685 350L685 396L715 396"/>
+  <path class="fill-ink" d="M722 396L715 399.6L715 392.4Z"/>
+  <path class="box" d="M722 396L760 358L798 396L760 434Z"/>
+  <text class="t-label" x="760" y="400" text-anchor="middle">LIMIT</text>
+  <path class="ln-signal" d="M798 396L813 396"/>
+  <path class="fill-signal" d="M820 396L813 399.6L813 392.4Z"/>
+  <rect class="box-signal" x="820" y="372" width="80" height="48"/>
+  <text class="t-sans t-md t-signal" x="860" y="402" text-anchor="middle">ALERT</text>
+  <text class="t-label" x="860" y="442" text-anchor="middle">VIA MSMTP</text>
+  <path class="ln-faint dash" d="M760 434V456"/>
+  <text class="t-label" x="760" y="474" text-anchor="middle">BELOW LIMIT · NO EMAIL</text>
+</svg>

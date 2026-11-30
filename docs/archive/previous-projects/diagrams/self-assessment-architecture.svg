@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="dg" role="img" aria-label="Architecture of the quiz platform: in the browser, a JavaScript Model-View-Presenter application with view, presenter and model. It talks to the server only through a JSON REST API. On the server, run with Docker Compose, a PHP 8.2 front controller routes each request to a presenter, which grades answers with one strategy per question type and reads and writes MySQL through repositories with parameterized queries.">
+  <!-- Browser -->
+  <rect class="box-soft" x="6" y="30" width="230" height="280"/>
+  <text class="t-label" x="20" y="52">BROWSER · JAVASCRIPT</text>
+  <rect class="box" x="26" y="70" width="190" height="50"/>
+  <text class="t-sans t-md" x="121" y="92" text-anchor="middle">View</text>
+  <text class="t-sub" x="121" y="108" text-anchor="middle">DOM</text>
+  <rect class="box" x="26" y="150" width="190" height="50"/>
+  <text class="t-sans t-md" x="121" y="172" text-anchor="middle">Presenter</text>
+  <text class="t-sub" x="121" y="188" text-anchor="middle">UI logic</text>
+  <rect class="box" x="26" y="230" width="190" height="50"/>
+  <text class="t-sans t-md" x="121" y="252" text-anchor="middle">Model</text>
+  <text class="t-sub" x="121" y="268" text-anchor="middle">state</text>
+  <path class="ln" d="M106 120L106 143"/>
+  <path class="fill-ink" d="M106 150L102.4 143L109.6 143Z"/>
+  <path class="ln" d="M146 150L146 127"/>
+  <path class="fill-ink" d="M146 120L149.6 127L142.4 127Z"/>
+  <text class="t-sub" x="96" y="140" text-anchor="end">events</text>
+  <text class="t-sub" x="156" y="140">render</text>
+  <path class="ln" d="M106 200L106 223"/>
+  <path class="fill-ink" d="M106 230L102.4 223L109.6 223Z"/>
+  <path class="ln" d="M146 230L146 207"/>
+  <path class="fill-ink" d="M146 200L149.6 207L142.4 207Z"/>
+  <!-- The only contract between the two sides -->
+  <rect class="box" x="272" y="30" width="130" height="280"/>
+  <text class="t-sans t-xl" x="337" y="150" text-anchor="middle">JSON</text>
+  <text class="t-label" x="337" y="172" text-anchor="middle">REST API</text>
+  <text class="t-sub" x="337" y="196" text-anchor="middle">the only contract</text>
+  <path class="ln" d="M236 160L265 160"/>
+  <path class="fill-ink" d="M272 160L265 163.6L265 156.4Z"/>
+  <path class="ln" d="M272 174L243 174"/>
+  <path class="fill-ink" d="M236 174L243 170.4L243 177.6Z"/>
+  <!-- Server, run by Docker Compose -->
+  <rect class="box-ghost" x="438" y="18" width="316" height="304"/>
+  <text class="t-label" x="452" y="40">DOCKER COMPOSE</text>
+  <rect class="box-soft" x="452" y="52" width="288" height="186"/>
+  <text class="t-label" x="466" y="74">SERVER · PHP 8.2</text>
+  <rect class="box" x="472" y="84" width="248" height="36"/>
+  <text class="t-sans t-md" x="596" y="99" text-anchor="middle">Front controller</text>
+  <text class="t-sub" x="596" y="115" text-anchor="middle">one entry point</text>
+  <rect class="box" x="472" y="136" width="248" height="36"/>
+  <text class="t-sans t-md" x="596" y="151" text-anchor="middle">Presenters</text>
+  <text class="t-sub" x="596" y="167" text-anchor="middle">request handling</text>
+  <rect class="box" x="472" y="188" width="248" height="36"/>
+  <text class="t-sans t-md" x="596" y="203" text-anchor="middle">Repositories</text>
+  <text class="t-sub" x="596" y="219" text-anchor="middle">parameterized SQL</text>
+  <path class="ln" d="M596 120L596 129"/>
+  <path class="fill-ink" d="M596 136L592.4 129L599.6 129Z"/>
+  <path class="ln" d="M596 172L596 181"/>
+  <path class="fill-ink" d="M596 188L592.4 181L599.6 181Z"/>
+  <path class="ln" d="M402 96L465 96"/>
+  <path class="fill-ink" d="M472 96L465 99.6L465 92.4Z"/>
+  <path class="ln" d="M472 110L409 110"/>
+  <path class="fill-ink" d="M402 110L409 106.4L409 113.6Z"/>
+  <path class="ln" d="M596 224L596 247"/>
+  <path class="fill-ink" d="M596 254L592.4 247L599.6 247Z"/>
+  <path class="box" d="M531.0 262V308A65.0 8 0 0 0 661.0 308V262"/>
+  <ellipse class="box" cx="596" cy="262" rx="65" ry="8"/>
+  <text class="t-sans t-md" x="596" y="294" text-anchor="middle">MySQL 8</text>
+</svg>

@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import DetailPage from '../../components/DetailPage.astro';
+import Prose from '../../components/Prose.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { getProjects, reference, type Project } from '../../lib/content';
+import { domainLabel } from '../../data/domains';
+
+// Drafts get a page in development only, so their URLs do not exist in production.
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, index: i, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
+  }));
+}
+
+interface Props {
+  entry: Project;
+  index: number;
+  next?: Project;
+}
+
+const { entry, index, next } = Astro.props;
+const { Content, headings } = await render(entry);
+const { title, summary, category, stack, repo, specs, domains, draft } = entry.data;
+---
+
+<DetailPage
+  title={title}
+  summary={summary}
+  draft={draft}
+  back={{ href: '/projects/', label: 'All projects' }}
+  reference={reference('PRJ', index)}
+  kicker={category}
+  specs={specs}
+  tagRows={[
+    { label: 'Domains', items: domains.map(domainLabel), accent: true },
+    { label: 'Stack', items: stack },
+  ]}
+  links={repo ? [{ href: repo, label: 'Source on GitHub', solid: true }] : []}
+  headings={headings}
+  next={next && { href: `/projects/${next.id}/`, title: next.data.title, label: 'Next project' }}
+>
+  <ProjectVisual project={entry} variant="cover" />
+  <Prose>
+    <Content />
+  </Prose>
+</DetailPage>

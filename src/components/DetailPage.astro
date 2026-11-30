@@ -1,0 +1,301 @@
+---
+// Shared frame of a project case study and of a wargame write-up: header, specification
+// sidebar with links and a sticky contents list, the long-form body and a link to the next entry.
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  draft: boolean;
+  back: { href: string; label: string };
+  reference: string;
+  kicker: string;
+  specs: ReadonlyArray<readonly [string, string]>;
+  tagRows?: ReadonlyArray<{ label: string; items: readonly string[]; accent?: boolean }>;
+  links?: ReadonlyArray<{ href: string; label: string; solid?: boolean }>;
+  headings: MarkdownHeading[];
+  next?: { href: string; title: string; label: string };
+}
+
+const { title, summary, draft, back, reference, kicker, specs, tagRows = [], links = [], headings, next } = Astro.props;
+const contents = headings.filter((heading) => heading.depth === 2);
+---
+
+<BaseLayout title={title} description={summary} ogType="article" noindex={draft}>
+  <article class="detail wrap">
+    {
+      draft && (
+        <aside class="draft-note" aria-label="Draft preview">
+          <span class="badge">Draft</span>
+          <p>Development preview. Drafts are left out of the production build, the CV and the coverage matrix until <code>draft: true</code> is removed.</p>
+        </aside>
+      )
+    }
+
+    <nav class="mono crumbs" aria-label="Breadcrumb">
+      <a href={back.href}><Arrow direction="left" /> {back.label}</a>
+    </nav>
+
+    <header class="head">
+      <p class="kind">
+        <span class="ref">{reference}</span>
+        <span class="mono">{kicker}</span>
+      </p>
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <slot name="head" />
+    </header>
+
+    <aside class="side" aria-label="Specifications">
+      <table class="spec-table">
+        <tbody>
+          {
+            specs.map(([label, value]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{value}</td>
+              </tr>
+            ))
+          }
+          {
+            tagRows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>
+                  <ul class:list={['tags', { 'tags--accent': row.accent }]}>
+                    {row.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+
+      {
+        links.length > 0 && (
+          <div class="links">
+            {links.map((link) => (
+              <a class:list={['button', { 'button--solid': link.solid }]} href={link.href}>
+                {link.label} <Arrow />
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        contents.length > 1 && (
+          <nav class="contents" aria-label="Contents">
+            <p class="mono contents-title">Contents</p>
+            <ol>
+              {contents.map((heading, i) => (
+                <li>
+                  <a href={`#${heading.slug}`}>
+                    <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+
+    <div class="main">
+      <slot />
+
+      {
+        next && (
+          <a class="next panel" href={next.href}>
+            <span class="mono muted">{next.label}</span>
+            <span class="next-title">
+              {next.title} <Arrow />
+            </span>
+          </a>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail {
+    display: grid;
+    gap: 40px;
+    padding-top: 36px;
+  }
+
+  .draft-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+    padding: 12px 16px;
+    border: 1px dashed var(--warn);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .draft-note p {
+    flex: 1 1 40ch;
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .crumbs a:hover {
+    color: var(--accent-text);
+  }
+
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin-top: 18px;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .summary {
+    margin-top: 22px;
+    max-width: 54ch;
+    font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .side {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contents {
+    display: none;
+  }
+
+  .main {
+    display: grid;
+    gap: 48px;
+    min-width: 0;
+  }
+
+  .next {
+    max-width: 72ch;
+    display: grid;
+    gap: 8px;
+    padding: 24px 28px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .next:hover {
+    border-color: var(--accent-line);
+    color: var(--ink);
+  }
+
+  .next-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .next:hover .next-title {
+    color: var(--accent-text);
+  }
+
+  @media (min-width: 960px) {
+    .detail {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      column-gap: 64px;
+      row-gap: 48px;
+    }
+
+    .crumbs,
+    .draft-note {
+      grid-column: 1 / -1;
+    }
+
+    .head {
+      grid-column: 1;
+    }
+
+    .side {
+      grid-column: 2;
+      grid-row: span 2;
+      padding-top: 40px;
+      align-self: stretch;
+    }
+
+    .main {
+      grid-column: 1;
+    }
+
+    /* The contents list follows the reader down the page. */
+    .contents {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-height) + 28px);
+      align-self: start;
+      margin-top: 8px;
+    }
+
+    .contents-title {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    .contents ol {
+      list-style: none;
+    }
+
+    .contents a {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 4px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .contents a .mono {
+      color: var(--accent-text);
+      padding-top: 1px;
+    }
+
+    .contents a:hover {
+      color: var(--ink);
+    }
+  }
+</style>

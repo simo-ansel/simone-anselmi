@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" class="dg" role="img" aria-label="Proposed architecture. Offline: raw AI4I data is ingested and validated, turned into features fitted on training folds only, used to train and tune three models, and evaluated once on the test set. The result is a model artifact holding the fitted pipeline, the model and its metadata. Online: a client request reaches the FastAPI service, is validated, and the artifact loaded at start-up returns a probability, a decision and its explanation.">
+  <text class="t-label" x="6" y="18">OFFLINE · TRAINING</text>
+  <rect class="box" x="6" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="56" text-anchor="middle">Raw data</text>
+  <text class="t-sub" x="68" y="72" text-anchor="middle">AI4I 2020 · CSV</text>
+  <rect class="box" x="162" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="56" text-anchor="middle">Ingest</text>
+  <text class="t-sub" x="224" y="72" text-anchor="middle">checksum, schema</text>
+  <rect class="box" x="318" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="56" text-anchor="middle">Features</text>
+  <text class="t-sub" x="380" y="72" text-anchor="middle">train folds only</text>
+  <rect class="box" x="474" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="56" text-anchor="middle">Train</text>
+  <text class="t-sub" x="536" y="72" text-anchor="middle">CV · 3 models</text>
+  <rect class="box" x="630" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="56" text-anchor="middle">Evaluate</text>
+  <text class="t-sub" x="692" y="72" text-anchor="middle">test set, once</text>
+  <path class="ln" d="M130 59L155 59"/>
+  <path class="fill-ink" d="M162 59L155 62.6L155 55.4Z"/>
+  <path class="ln" d="M286 59L311 59"/>
+  <path class="fill-ink" d="M318 59L311 62.6L311 55.4Z"/>
+  <path class="ln" d="M442 59L467 59"/>
+  <path class="fill-ink" d="M474 59L467 62.6L467 55.4Z"/>
+  <path class="ln" d="M598 59L623 59"/>
+  <path class="fill-ink" d="M630 59L623 62.6L623 55.4Z"/>
+  <path class="ln" d="M692 88L692 143"/>
+  <path class="fill-ink" d="M692 150L688.4 143L695.6 143Z"/>
+  <rect class="box-signal" x="6" y="150" width="748" height="52"/>
+  <text class="t-sans t-md" x="22" y="172">Model artifact</text>
+  <text class="t-sub" x="22" y="190">fitted pipeline + model · library versions · data checksum · feature schema · threshold</text>
+  <text class="t-label" x="6" y="240">ONLINE · SERVING</text>
+  <path class="ln" d="M536 202L536 245"/>
+  <path class="fill-ink" d="M536 252L532.4 245L539.6 245Z"/>
+  <text class="t-sub" x="546" y="232">loaded at start-up</text>
+  <rect class="box" x="6" y="252" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="278" text-anchor="middle">Client</text>
+  <text class="t-sub" x="68" y="294" text-anchor="middle">JSON request</text>
+  <rect class="box" x="162" y="252" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="278" text-anchor="middle">API</text>
+  <text class="t-sub" x="224" y="294" text-anchor="middle">FastAPI</text>
+  <rect class="box" x="318" y="252" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="278" text-anchor="middle">Validate</text>
+  <text class="t-sub" x="380" y="294" text-anchor="middle">types, ranges</text>
+  <rect class="box" x="474" y="252" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="278" text-anchor="middle">Predict</text>
+  <text class="t-sub" x="536" y="294" text-anchor="middle">pipeline + model</text>
+  <rect class="box" x="630" y="252" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="278" text-anchor="middle">Response</text>
+  <text class="t-sub" x="692" y="294" text-anchor="middle">p, label, SHAP</text>
+  <path class="ln" d="M130 281L155 281"/>
+  <path class="fill-ink" d="M162 281L155 284.6L155 277.4Z"/>
+  <path class="ln" d="M286 281L311 281"/>
+  <path class="fill-ink" d="M318 281L311 284.6L311 277.4Z"/>
+  <path class="ln" d="M442 281L467 281"/>
+  <path class="fill-ink" d="M474 281L467 284.6L467 277.4Z"/>
+  <path class="ln" d="M598 281L623 281"/>
+  <path class="fill-ink" d="M630 281L623 284.6L623 277.4Z"/>
+</svg>

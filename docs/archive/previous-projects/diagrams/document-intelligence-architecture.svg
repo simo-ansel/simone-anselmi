@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" class="dg" role="img" aria-label="Proposed architecture. Ingestion, offline: PDF documents are parsed into text and layout, normalized, split into chunks that keep their section and pages, and indexed twice, as dense embeddings in Qdrant and for BM25 in SQLite FTS5. Query, online: a question goes through hybrid search over both indexes, cross-encoder reranking and an evidence gate that refuses when the evidence is weak; otherwise the model generates an answer with citations that are validated. An evaluation harness measures retrieval, answers, citations, refusals and prompt injections.">
+  <text class="t-label" x="6" y="18">INGEST · OFFLINE</text>
+  <rect class="box" x="6" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="56" text-anchor="middle">Documents</text>
+  <text class="t-sub" x="68" y="72" text-anchor="middle">PDF manuals</text>
+  <rect class="box" x="162" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="56" text-anchor="middle">Parse</text>
+  <text class="t-sub" x="224" y="72" text-anchor="middle">text, layout</text>
+  <rect class="box" x="318" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="56" text-anchor="middle">Normalize</text>
+  <text class="t-sub" x="380" y="72" text-anchor="middle">headers, hyphens</text>
+  <rect class="box" x="474" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="56" text-anchor="middle">Chunk</text>
+  <text class="t-sub" x="536" y="72" text-anchor="middle">section + pages</text>
+  <rect class="box" x="630" y="30" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="56" text-anchor="middle">Index</text>
+  <text class="t-sub" x="692" y="72" text-anchor="middle">Qdrant + FTS5</text>
+  <path class="ln" d="M130 59L155 59"/>
+  <path class="fill-ink" d="M162 59L155 62.6L155 55.4Z"/>
+  <path class="ln" d="M286 59L311 59"/>
+  <path class="fill-ink" d="M318 59L311 62.6L311 55.4Z"/>
+  <path class="ln" d="M442 59L467 59"/>
+  <path class="fill-ink" d="M474 59L467 62.6L467 55.4Z"/>
+  <path class="ln" d="M598 59L623 59"/>
+  <path class="fill-ink" d="M630 59L623 62.6L623 55.4Z"/>
+  <path class="ln" d="M692 88L692 124L224 124L224 163"/>
+  <path class="fill-ink" d="M224 170L220.4 163L227.6 163Z"/>
+  <text class="t-sub" x="458" y="116" text-anchor="middle">retrieve</text>
+  <text class="t-label" x="6" y="158">QUERY · ONLINE</text>
+  <rect class="box" x="6" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="68" y="196" text-anchor="middle">Question</text>
+  <text class="t-sub" x="68" y="212" text-anchor="middle">user or API</text>
+  <rect class="box" x="162" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="224" y="196" text-anchor="middle">Hybrid search</text>
+  <text class="t-sub" x="224" y="212" text-anchor="middle">BM25 + dense</text>
+  <rect class="box" x="318" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="380" y="196" text-anchor="middle">Rerank</text>
+  <text class="t-sub" x="380" y="212" text-anchor="middle">cross-encoder</text>
+  <rect class="box-signal" x="474" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="536" y="196" text-anchor="middle">Evidence gate</text>
+  <text class="t-sub" x="536" y="212" text-anchor="middle">relevance check</text>
+  <rect class="box" x="630" y="170" width="124" height="58"/>
+  <text class="t-sans t-md" x="692" y="196" text-anchor="middle">Generate</text>
+  <text class="t-sub" x="692" y="212" text-anchor="middle">cite, validate</text>
+  <path class="ln" d="M130 199L155 199"/>
+  <path class="fill-ink" d="M162 199L155 202.6L155 195.4Z"/>
+  <path class="ln" d="M286 199L311 199"/>
+  <path class="fill-ink" d="M318 199L311 202.6L311 195.4Z"/>
+  <path class="ln" d="M442 199L467 199"/>
+  <path class="fill-ink" d="M474 199L467 202.6L467 195.4Z"/>
+  <path class="ln" d="M598 199L623 199"/>
+  <path class="fill-ink" d="M630 199L623 202.6L623 195.4Z"/>
+  <path class="ln-faint dash" d="M536 228L536 255"/>
+  <path class="fill-faint" d="M536 262L532.4 255L539.6 255Z"/>
+  <rect class="box-ghost" x="474" y="262" width="124" height="40"/>
+  <text class="t-sans t-md t-muted" x="536" y="279" text-anchor="middle">Refuse</text>
+  <text class="t-sub" x="536" y="295" text-anchor="middle">weak evidence</text>
+  <path class="ln" d="M692 228L692 255"/>
+  <path class="fill-ink" d="M692 262L688.4 255L695.6 255Z"/>
+  <rect class="box" x="630" y="262" width="124" height="40"/>
+  <text class="t-sans t-md" x="692" y="279" text-anchor="middle">Answer</text>
+  <text class="t-sub" x="692" y="295" text-anchor="middle">with citations</text>
+  <rect class="box-ghost" x="6" y="322" width="748" height="40"/>
+  <text class="t-sans t-md" x="22" y="347">Evaluation harness</text>
+  <text class="t-sub" x="170" y="347">recall@k · MRR · nDCG · correctness · citations · refusals · injections</text>
+</svg>

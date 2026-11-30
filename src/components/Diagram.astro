@@ -1,0 +1,16 @@
+---
+// Inline SVG from src/assets/diagrams/ (see src/lib/diagrams.ts).
+// Without `label` the drawing is decorative and hidden from assistive technology.
+import { diagramMarkup } from '../lib/diagrams';
+
+interface Props {
+  name: string;
+  label?: string;
+  class?: string;
+}
+
+const { name, label, class: className } = Astro.props;
+const markup = diagramMarkup(name, label ? { label } : 'decorative');
+---
+
+<div class:list={['diagram-art', className]} set:html={markup} />

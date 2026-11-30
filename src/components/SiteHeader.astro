@@ -1,0 +1,260 @@
+---
+import { profile } from '../data/profile';
+
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/wargames/', label: 'Wargames' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#contact', label: 'Contact' },
+];
+
+// Highlight the section a page belongs to: an index or any of its detail pages.
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href.startsWith('/') && !href.includes('#') && path.startsWith(href.replace(/\/$/, ''));
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">SA</span>
+      <span class="brand-name">{profile.name}</span>
+    </a>
+
+    <button class="menu-toggle mono" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a class="mono" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav-cv">
+          <a class="mono" href="/cv/">CV</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu: progressive enhancement. Without JS the nav stays visible (see CSS).
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+
+  if (header && toggle) {
+    header.dataset.js = 'true';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.dataset.open = String(open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    header.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.dataset.open === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  // On the home page, mark the link of the section being read (aria-current="location").
+  if (header && location.pathname === '/' && 'IntersectionObserver' in window) {
+    const links = new Map<string, HTMLAnchorElement>();
+    header.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((a) => {
+      const id = a.hash ? a.hash.slice(1) : a.pathname.replace(/\//g, '');
+      if (id) links.set(id, a);
+    });
+    const visible = new Set<string>();
+    const update = () => {
+      const current = [...links.keys()].find((id) => visible.has(id));
+      links.forEach((a, id) => {
+        if (id === current) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        });
+        update();
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    );
+    links.forEach((_a, id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .brand:hover {
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    background: var(--accent-wash);
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .brand:hover .brand-mark {
+    box-shadow: 0 0 0 4px var(--accent-wash);
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    list-style: none;
+  }
+
+  .nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding-block: 8px;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current] {
+    color: var(--ink);
+  }
+
+  .nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.55em;
+  }
+
+  .nav-cv a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius);
+    color: var(--accent-text);
+  }
+
+  .nav-cv a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .menu-toggle {
+    display: none;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  @media (max-width: 860px) {
+    .bar {
+      flex-wrap: wrap;
+    }
+
+    .nav {
+      width: 100%;
+    }
+
+    .nav ul {
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      padding-bottom: 12px;
+    }
+
+    /* With JS available, collapse the nav behind the toggle. */
+    [data-js='true'] .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    [data-js='true'] .nav {
+      display: none;
+    }
+
+    [data-js='true'][data-open='true'] .nav {
+      display: block;
+    }
+
+    [data-js='true'] .nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding-bottom: 8px;
+    }
+
+    [data-js='true'] .nav li + li {
+      border-top: 1px solid var(--line);
+    }
+
+    [data-js='true'] .nav a {
+      display: block;
+      padding-block: 14px;
+    }
+
+    [data-js='true'] .nav-cv a {
+      display: flex;
+      border: 0;
+      padding-inline: 0;
+    }
+
+    [data-js='true'] .nav-cv a:hover {
+      background: none;
+      color: var(--accent-text);
+    }
+  }
+</style>

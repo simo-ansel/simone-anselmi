@@ -1,0 +1,409 @@
+---
+// One-page résumé generated from the same data as the rest of the site, so it never goes
+// out of sync. On screen it is a paper sheet; printing it ("Save as PDF") produces a clean A4.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import { getProjects, getWargames, levelRange } from '../lib/content';
+import { education, experience, profile, skills } from '../data/profile';
+
+// The CV states finished work only: drafts are excluded even in development.
+// The limits keep it on one A4 page; the site lists everything.
+const CV_PROJECTS = 3;
+const CV_WARGAMES = 6;
+const projects = (await getProjects({ drafts: false })).slice(0, CV_PROJECTS);
+const allWargames = await getWargames({ drafts: false });
+const wargames = allWargames.slice(0, CV_WARGAMES);
+const site = Astro.site?.host ?? '';
+const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<BaseLayout title="CV" description={`One-page résumé of ${profile.name}: ${profile.role}.`} bare>
+  <div class="toolbar wrap">
+    <a class="mono" href="/"><Arrow direction="left" /> Back to site</a>
+    <button class="button button--solid" type="button" id="print">Print / Save as PDF</button>
+  </div>
+
+  <article class="cv">
+    <header class="cv-head">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+      </div>
+      <ul class="contact">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.github}>{shortUrl(profile.github)}</a></li>
+        <li><a href={profile.linkedin}>{shortUrl(profile.linkedin)}</a></li>
+        <li><a href="/">{site}</a></li>
+        <li>{profile.location}</li>
+      </ul>
+    </header>
+
+    <section class="block intro">
+      <h2>Profile</h2>
+      <p>{profile.summary}</p>
+    </section>
+
+    <section class="block">
+      <h2>Projects</h2>
+      <div class="items">
+        {
+          projects.map((entry) => (
+            <div class="item">
+              <h3>
+                {entry.data.title}
+                <span class="muted"> · {entry.data.category} · {entry.data.stack.slice(0, 5).join(', ')}</span>
+              </h3>
+              <p>
+                {entry.data.summary}
+                {entry.data.repo && (
+                  <a class="link" href={entry.data.repo}>
+                    {shortUrl(entry.data.repo)}
+                  </a>
+                )}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      wargames.length > 0 && (
+        <section class="block">
+          <h2>Wargames</h2>
+          <div class="items">
+            <ul class="wargames">
+              {wargames.map((entry) => (
+                <li>
+                  <strong>{entry.data.title}</strong>
+                  <span class="muted"> · {entry.data.platform} · {levelRange(entry).toLowerCase()}</span>
+                  <span class="sep"> — </span>
+                  {entry.data.focus}
+                </li>
+              ))}
+            </ul>
+            <p class="muted small">
+              {allWargames.length > wargames.length ? `All ${allWargames.length} write-ups` : 'Write-ups'} at{' '}
+              <a href="/wargames/">{site}/wargames</a>
+            </p>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="block">
+      <h2>Skills</h2>
+      <dl class="skills">
+        {
+          skills.map((group) => (
+            <>
+              <dt>{group.label}</dt>
+              <dd>{group.items.join(' · ')}</dd>
+            </>
+          ))
+        }
+        <dt>Languages</dt>
+        <dd>{profile.languages}</dd>
+      </dl>
+    </section>
+
+    <section class="block">
+      <h2>Education</h2>
+      <div class="items">
+        {
+          education.map((e) => (
+            <div class="item">
+              <h3>
+                {e.title} <span class="muted">· {e.place}</span>
+              </h3>
+              <p>{e.subjects.join(' · ')}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Experience</h2>
+      <div class="items">
+        {
+          experience.map((e) => (
+            <div class="item">
+              <h3>
+                {e.title} <span class="muted">· {e.place}</span>
+              </h3>
+              <p>{e.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  document.getElementById('print')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 20px;
+  }
+
+  .toolbar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+
+  .toolbar a:hover {
+    color: var(--accent-text);
+  }
+
+  /* The sheet has its own paper palette, on screen and in print. */
+  .cv {
+    --sheet: #ffffff;
+    --sheet-ink: #12161b;
+    --sheet-muted: #4f5964;
+    --sheet-line: #d5dae0;
+    --sheet-accent: #08734d;
+
+    max-width: 210mm;
+    margin: 0 auto 64px;
+    padding: clamp(20px, 5vw, 16mm);
+    background: var(--sheet);
+    color: var(--sheet-ink);
+    border-radius: 2px;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9);
+    font-size: 0.9rem;
+    line-height: 1.46;
+  }
+
+  .cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cv a:hover {
+    color: var(--sheet-accent);
+  }
+
+  .cv .muted {
+    color: var(--sheet-muted);
+  }
+
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 32px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--sheet-ink);
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .role {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sheet-accent);
+  }
+
+  .contact {
+    list-style: none;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .contact a {
+    overflow-wrap: anywhere;
+  }
+
+  .block {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--sheet-line);
+  }
+
+  .cv-head + .block {
+    border-top: 0;
+    padding-top: 4px;
+  }
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sheet-accent);
+  }
+
+  .items {
+    display: grid;
+    gap: 7px;
+  }
+
+  h3 {
+    font-size: 0.96rem;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  h3 .muted {
+    font-weight: 400;
+  }
+
+  .link {
+    margin-left: 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--sheet-muted) !important;
+    white-space: nowrap;
+  }
+
+  .wargames {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+  }
+
+  .wargames strong {
+    font-weight: 600;
+  }
+
+  .sep {
+    color: var(--sheet-muted);
+  }
+
+  .small {
+    font-size: 0.82rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: 46mm minmax(0, 1fr);
+    gap: 3px 14px;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (min-width: 700px) {
+    .block {
+      grid-template-columns: 26mm minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    h2 {
+      padding-top: 3px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact {
+      text-align: left;
+    }
+
+    .skills {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    dd {
+      margin-bottom: 8px;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    :global(html),
+    :global(body) {
+      background: #fff !important;
+    }
+
+    :global(body)::before {
+      display: none;
+    }
+
+    :global(.skip-link),
+    .toolbar {
+      display: none;
+    }
+
+    .cv {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      font-size: 9.2pt;
+      line-height: 1.4;
+    }
+
+    h1 {
+      font-size: 22pt;
+    }
+
+    h3 {
+      font-size: 1.04em;
+    }
+
+    .cv-head {
+      padding-bottom: 3mm;
+    }
+
+    /* Print always gets the two-column layout, whatever the screen width that printed it. */
+    .block {
+      grid-template-columns: 24mm minmax(0, 1fr);
+      gap: 4mm;
+      margin-top: 2.6mm;
+      padding-top: 2mm;
+      break-inside: avoid;
+    }
+
+    .items {
+      gap: 1.4mm;
+    }
+
+    .contact {
+      text-align: right;
+    }
+
+    .skills {
+      grid-template-columns: 44mm minmax(0, 1fr);
+      gap: 2px 12px;
+    }
+
+    dd {
+      margin-bottom: 0;
+    }
+  }
+</style>

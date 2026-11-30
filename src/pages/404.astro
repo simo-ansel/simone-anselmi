@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist." noindex>
+  <section class="nf wrap" aria-labelledby="nf-title">
+    <p class="mono code"><span class="dot" aria-hidden="true"></span>HTTP 404 · Not found</p>
+    <h1 id="nf-title">Nothing to exploit here.</h1>
+    <p class="muted">The page you are looking for does not exist or has moved.</p>
+    <pre class="panel" aria-hidden="true"><span class="accent">$</span> curl -I {'{'}this-page{'}'}
+HTTP/1.1 404 Not Found</pre>
+    <div class="actions">
+      <a class="button button--solid" href="/">Back to the home page <Arrow /></a>
+      <a class="button" href="/projects/">Projects</a>
+      <a class="button" href="/wargames/">Wargames</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+    padding-block: clamp(72px, 14vw, 160px) 24px;
+  }
+
+  .code {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  pre {
+    margin: 8px 0 0;
+    padding: 14px 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+</style>

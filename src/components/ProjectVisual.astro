@@ -1,0 +1,87 @@
+---
+// The visual of a project: its raster `cover` (screenshot, photo) or its SVG `illustration`.
+// `thumb` is the decorative thumbnail inside a project card, whose link already names the
+// project; `cover` is the lead figure of the case study, with alt text and caption.
+import { Image } from 'astro:assets';
+import Diagram from './Diagram.astro';
+import type { Project } from '../lib/content';
+
+interface Props {
+  project: Project;
+  variant: 'thumb' | 'cover';
+}
+
+const { project, variant } = Astro.props;
+const { cover, illustration, coverAlt, coverCaption, category } = project.data;
+---
+
+{
+  variant === 'thumb' ? (
+    <div class="visual visual--thumb">
+      {cover ? (
+        <Image src={cover} alt="" widths={[420, 840]} sizes="(min-width: 760px) 420px, 100vw" />
+      ) : illustration ? (
+        <Diagram name={illustration} />
+      ) : (
+        <div class="placeholder">
+          <span class="mono">{category}</span>
+        </div>
+      )}
+    </div>
+  ) : (
+    (cover || illustration) && (
+      <figure class="figure visual visual--cover">
+        <div class="frame">
+          {cover ? (
+            <Image src={cover} alt={coverAlt ?? ''} widths={[760, 1200, 1600]} sizes="(min-width: 960px) 760px, 100vw" />
+          ) : (
+            illustration && <Diagram name={illustration} label={coverAlt} />
+          )}
+        </div>
+        {coverCaption && <figcaption>{coverCaption}</figcaption>}
+      </figure>
+    )
+  )
+}
+
+<style>
+  .visual--thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elev);
+  }
+
+  .visual--thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .visual--thumb :global(.diagram-art),
+  .visual--thumb :global(.dg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 9px);
+    color: var(--muted);
+  }
+
+  .visual--cover .frame {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    overflow: hidden;
+  }
+
+  .visual--cover :global(img) {
+    width: 100%;
+  }
+</style>
