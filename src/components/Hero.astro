@@ -3,6 +3,7 @@
 // The counts in the terminal come from the content collections, so they never need editing.
 import { profile } from '../data/profile';
 import Arrow from './Arrow.astro';
+import { url } from '../lib/url';
 
 interface Props {
   projectCount: number;
@@ -20,9 +21,9 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
     <p class="headline">{profile.headline}</p>
     <p class="intro">{profile.intro}</p>
     <div class="actions">
-      <a class="button button--solid" href="/projects/">View projects <Arrow /></a>
-      <a class="button" href="/wargames/">Read write-ups</a>
-      <a class="button" href="/cv/">CV</a>
+      <a class="button button--solid" href={url('/projects/')}>View projects <Arrow /></a>
+      <a class="button" href={url('/wargames/')}>Read write-ups</a>
+      <a class="button" href={url('/cv/')}>CV</a>
     </div>
   </div>
 

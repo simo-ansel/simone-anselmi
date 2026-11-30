@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import { url } from '../lib/url';
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist." noindex>
@@ -11,9 +12,9 @@ import Arrow from '../components/Arrow.astro';
     <pre class="panel" aria-hidden="true"><span class="accent">$</span> curl -I {'{'}this-page{'}'}
 HTTP/1.1 404 Not Found</pre>
     <div class="actions">
-      <a class="button button--solid" href="/">Back to the home page <Arrow /></a>
-      <a class="button" href="/projects/">Projects</a>
-      <a class="button" href="/wargames/">Wargames</a>
+      <a class="button button--solid" href={url('/')}>Back to the home page <Arrow /></a>
+      <a class="button" href={url('/projects/')}>Projects</a>
+      <a class="button" href={url('/wargames/')}>Wargames</a>
     </div>
   </section>
 </BaseLayout>

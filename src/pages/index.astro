@@ -8,6 +8,7 @@ import Coverage from '../components/Coverage.astro';
 import Arrow from '../components/Arrow.astro';
 import { getCoverage, getProjects, getWargames } from '../lib/content';
 import { about, education, experience, principles, profile, skills } from '../data/profile';
+import { url } from '../lib/url';
 
 // The home page features the first projects by `order`; /projects/ lists all of them.
 // Every wargame fits in the compact scoreboard.
@@ -149,7 +150,7 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
         </a>
       </li>
       <li>
-        <a href="/cv/" class="panel">
+        <a href={url('/cv/')} class="panel">
           <span class="mono label">CV</span>
           <span>One-page résumé, A4</span>
         </a>

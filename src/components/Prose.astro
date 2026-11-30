@@ -2,8 +2,10 @@
 // Long-form text rendered from Markdown (case studies and write-ups). The rendered HTML passes
 // through inlineDiagrams(), which turns `<figure data-diagram="…">` markers into inline SVG figures.
 import { inlineDiagrams } from '../lib/diagrams';
+import { withBase } from '../lib/url';
 
-const html = inlineDiagrams(await Astro.slots.render('default'));
+// Root-relative links written in Markdown (/projects/…) get the site's base path.
+const html = inlineDiagrams(withBase(await Astro.slots.render('default')));
 ---
 
 <div class="prose" set:html={html} />

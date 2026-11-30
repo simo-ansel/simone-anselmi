@@ -8,6 +8,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { profile } from '../data/profile';
+import { url } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -24,7 +25,7 @@ const { title, description = profile.description, noindex = false, bare = false,
 
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og-image.png', Astro.site);
+const ogImage = new URL(url('/og-image.png'), Astro.site);
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -41,7 +42,7 @@ const personSchema = {
     'Reverse engineering',
     'Cryptanalysis',
   ],
-  url: Astro.site?.href,
+  url: new URL(url('/'), Astro.site).href,
   email: `mailto:${profile.email}`,
   sameAs: [profile.github, profile.linkedin],
   alumniOf: { '@type': 'EducationalOrganization', name: 'IIS Janello Torriani' },
@@ -60,10 +61,10 @@ const personSchema = {
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0a0d11" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={profile.name} />

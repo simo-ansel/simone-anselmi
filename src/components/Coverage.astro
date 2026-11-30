@@ -3,6 +3,7 @@
 // Built by getCoverage() from the `domains` field of every entry, so adding a project or a
 // wargame updates it automatically, and a domain without evidence never appears.
 import type { CoverageRow } from '../lib/content';
+import { url } from '../lib/url';
 
 interface Props {
   rows: CoverageRow[];
@@ -28,7 +29,7 @@ const kindLabel = { project: 'Tool', wargame: 'Wargame' } as const;
           <ul class="evidence" aria-label={`Evidence for ${row.label}`}>
             {row.evidence.map((item) => (
               <li>
-                <a class:list={['chip', `chip--${item.kind}`]} href={item.href}>
+                <a class:list={['chip', `chip--${item.kind}`]} href={url(item.href)}>
                   <span class="kind">{kindLabel[item.kind]}</span>
                   {item.title}
                 </a>

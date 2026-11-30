@@ -2,6 +2,7 @@
 // Home page section: a path label ("~/projects"), the title, an optional lead and an optional
 // link to the full page, laid out above the content.
 import Arrow from './Arrow.astro';
+import { url } from '../lib/url';
 
 interface Props {
   id: string;
@@ -23,7 +24,7 @@ const { id, title, lead, more } = Astro.props;
     </div>
     {
       more && (
-        <a class="mono more" href={more.href}>
+        <a class="mono more" href={url(more.href)}>
           {more.label} <Arrow />
         </a>
       )

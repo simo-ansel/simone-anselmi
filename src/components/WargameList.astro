@@ -4,6 +4,7 @@
 import Arrow from './Arrow.astro';
 import LevelStrip from './LevelStrip.astro';
 import { levelRange, reference, type Wargame } from '../lib/content';
+import { url } from '../lib/url';
 
 interface Props {
   wargames: Wargame[];
@@ -24,7 +25,7 @@ const { wargames, layout = 'table', titleTag: Title = 'h3', start = 0 } = Astro.
           <span class="ref">{reference('WG', start + i)}</span>
           <div class="name">
             <Title class="title">
-              <a href={`/wargames/${wargame.id}/`}>{wargame.data.title}</a>
+              <a href={url(`/wargames/${wargame.id}/`)}>{wargame.data.title}</a>
               {wargame.data.draft && <span class="badge">Draft</span>}
             </Title>
             <p class="focus">{wargame.data.focus}</p>
@@ -49,7 +50,7 @@ const { wargames, layout = 'table', titleTag: Title = 'h3', start = 0 } = Astro.
             {wargame.data.draft && <span class="badge">Draft</span>}
           </p>
           <Title class="title">
-            <a href={`/wargames/${wargame.id}/`}>{wargame.data.title}</a>
+            <a href={url(`/wargames/${wargame.id}/`)}>{wargame.data.title}</a>
           </Title>
           <p class="focus">{wargame.data.focus}</p>
           <p class="summary">{wargame.data.summary}</p>

@@ -67,12 +67,16 @@ firefox --headless --window-size=1200,630 --screenshot public/og-image.png \
 
 ## Deploy to GitHub Pages
 
-1. Create a public repository named **`simo-ansel.github.io`** and push this project to `main`.
-2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`.
+The site is published from the repository **`simo-ansel/simone-anselmi`** at
+**https://simo-ansel.github.io/simone-anselmi/**.
 
-The site URL is set in `astro.config.mjs` (`site`). For a custom domain, change it there,
-add a `public/CNAME` file with the domain and update `public/robots.txt`.
+- Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`
+  (repository **Settings → Pages → Source: GitHub Actions**).
+- The address is set in `astro.config.mjs`: `site` (the domain) and `base` (the path,
+  `/simone-anselmi`). Every internal link goes through `url()` in `src/lib/url.ts`, and
+  root-relative links written in Markdown (`/projects/…`) get the base automatically.
+- For a custom domain: set `site` to the domain and `base` to `'/'`, add `public/CNAME` with the
+  domain, update `public/robots.txt` and configure the domain under Settings → Pages.
 
 ## Structure
 
@@ -85,7 +89,7 @@ src/
 │   └── wargames/     Wargame write-ups (Markdown)
 ├── data/             profile.ts, domains.ts, platforms.ts
 ├── layouts/          BaseLayout: metadata, Open Graph, structured data
-├── lib/              content.ts (queries, drafts, coverage), diagrams.ts
+├── lib/              content.ts (queries, drafts, coverage), diagrams.ts, url.ts (base path)
 ├── pages/            Home, projects, wargames, CV, 404
 └── styles/           Design tokens, base styles, diagram styles
 docs/

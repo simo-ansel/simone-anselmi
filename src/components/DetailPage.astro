@@ -4,6 +4,7 @@
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from './Arrow.astro';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
@@ -35,7 +36,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
     }
 
     <nav class="mono crumbs" aria-label="Breadcrumb">
-      <a href={back.href}><Arrow direction="left" /> {back.label}</a>
+      <a href={url(back.href)}><Arrow direction="left" /> {back.label}</a>
     </nav>
 
     <header class="head">
@@ -80,7 +81,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
         links.length > 0 && (
           <div class="links">
             {links.map((link) => (
-              <a class:list={['button', { 'button--solid': link.solid }]} href={link.href}>
+              <a class:list={['button', { 'button--solid': link.solid }]} href={url(link.href)}>
                 {link.label} <Arrow />
               </a>
             ))}
@@ -112,7 +113,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
 
       {
         next && (
-          <a class="next panel" href={next.href}>
+          <a class="next panel" href={url(next.href)}>
             <span class="mono muted">{next.label}</span>
             <span class="next-title">
               {next.title} <Arrow />

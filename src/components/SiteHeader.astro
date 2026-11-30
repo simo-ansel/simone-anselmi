@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { url } from '../lib/url';
 
 const links = [
   { href: '/#about', label: 'About' },
@@ -11,12 +12,12 @@ const links = [
 
 // Highlight the section a page belongs to: an index or any of its detail pages.
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => href.startsWith('/') && !href.includes('#') && path.startsWith(href.replace(/\/$/, ''));
+const isCurrent = (href: string) => !href.includes('#') && path.startsWith(url(href).replace(/\/$/, ''));
 ---
 
-<header class="site-header">
+<header class="site-header" data-home={url('/')}>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+    <a class="brand" href={url('/')} aria-label={`${profile.name}, home`}>
       <span class="brand-mark" aria-hidden="true">SA</span>
       <span class="brand-name">{profile.name}</span>
     </a>
@@ -30,14 +31,14 @@ const isCurrent = (href: string) => href.startsWith('/') && !href.includes('#') 
         {
           links.map((link) => (
             <li>
-              <a class="mono" href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+              <a class="mono" href={url(link.href)} aria-current={isCurrent(link.href) ? 'page' : undefined}>
                 {link.label}
               </a>
             </li>
           ))
         }
         <li class="nav-cv">
-          <a class="mono" href="/cv/">CV</a>
+          <a class="mono" href={url('/cv/')}>CV</a>
         </li>
       </ul>
     </nav>
@@ -66,10 +67,14 @@ const isCurrent = (href: string) => href.startsWith('/') && !href.includes('#') 
   }
 
   // On the home page, mark the link of the section being read (aria-current="location").
-  if (header && location.pathname === '/' && 'IntersectionObserver' in window) {
+  // The home path comes from the server, so it includes the site's base path.
+  const trim = (path: string) => path.replace(/\/+$/, '');
+  const onHome = header && trim(location.pathname) === trim(header.dataset.home ?? '/');
+  if (header && onHome && 'IntersectionObserver' in window) {
     const links = new Map<string, HTMLAnchorElement>();
     header.querySelectorAll<HTMLAnchorElement>('.nav a').forEach((a) => {
-      const id = a.hash ? a.hash.slice(1) : a.pathname.replace(/\//g, '');
+      // "#about" for section links, "projects" for /…/projects/: both match a section id.
+      const id = a.hash ? a.hash.slice(1) : a.pathname.split('/').filter(Boolean).pop();
       if (id) links.set(id, a);
     });
     const visible = new Set<string>();

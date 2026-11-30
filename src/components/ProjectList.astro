@@ -5,6 +5,7 @@
 import ProjectVisual from './ProjectVisual.astro';
 import Arrow from './Arrow.astro';
 import { reference, type Project } from '../lib/content';
+import { url } from '../lib/url';
 
 interface Props {
   projects: Project[];
@@ -29,7 +30,7 @@ const tagLimit = layout === 'grid' ? 5 : 8;
             {project.data.draft && <span class="badge">Draft</span>}
           </p>
           <Title class="title">
-            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            <a href={url(`/projects/${project.id}/`)}>{project.data.title}</a>
           </Title>
           <p class="summary">{project.data.summary}</p>
           {project.data.highlights.length > 0 && (

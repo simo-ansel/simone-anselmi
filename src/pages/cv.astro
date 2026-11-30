@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import { getProjects, getWargames, levelRange } from '../lib/content';
 import { education, experience, profile, skills } from '../data/profile';
+import { url } from '../lib/url';
 
 // The CV states finished work only: drafts are excluded even in development.
 // The limits keep it on one A4 page; the site lists everything.
@@ -13,13 +14,14 @@ const CV_WARGAMES = 6;
 const projects = (await getProjects({ drafts: false })).slice(0, CV_PROJECTS);
 const allWargames = await getWargames({ drafts: false });
 const wargames = allWargames.slice(0, CV_WARGAMES);
-const site = Astro.site?.host ?? '';
-const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const shortUrl = (link: string) => link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+// Address of the site as printed on the CV, base path included: simo-ansel.github.io/simone-anselmi
+const site = shortUrl(new URL(url('/'), Astro.site).href);
 ---
 
 <BaseLayout title="CV" description={`One-page résumé of ${profile.name}: ${profile.role}.`} bare>
   <div class="toolbar wrap">
-    <a class="mono" href="/"><Arrow direction="left" /> Back to site</a>
+    <a class="mono" href={url('/')}><Arrow direction="left" /> Back to site</a>
     <button class="button button--solid" type="button" id="print">Print / Save as PDF</button>
   </div>
 
@@ -33,7 +35,7 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
         <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li><a href={profile.github}>{shortUrl(profile.github)}</a></li>
         <li><a href={profile.linkedin}>{shortUrl(profile.linkedin)}</a></li>
-        <li><a href="/">{site}</a></li>
+        <li><a href={url('/')}>{site}</a></li>
         <li>{profile.location}</li>
       </ul>
     </header>
@@ -84,7 +86,7 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
             </ul>
             <p class="muted small">
               {allWargames.length > wargames.length ? `All ${allWargames.length} write-ups` : 'Write-ups'} at{' '}
-              <a href="/wargames/">{site}/wargames</a>
+              <a href={url('/wargames/')}>{site}/wargames</a>
             </p>
           </div>
         </section>

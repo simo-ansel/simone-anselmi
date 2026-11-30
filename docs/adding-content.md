@@ -110,6 +110,13 @@ Rules for write-ups:
 A platform that is not in `src/data/platforms.ts` still works (its write-ups are grouped under
 its name); adding it there gives it a description and a link on the wargames page.
 
+## Links inside the text
+
+Link to other pages of the site with root-relative paths, such as `[HardServer](/projects/server-hardening/)`.
+The site's base path (`/simone-anselmi`) is added at build time, so the links keep working if
+the site moves to a custom domain. In `.astro` files, wrap internal paths in `url()` from
+`src/lib/url.ts`.
+
 ## A new CV entry
 
 Edit `src/data/profile.ts`:
