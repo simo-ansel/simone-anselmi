@@ -1,9 +1,11 @@
 ---
-// Shared frame of a project case study and of a wargame write-up: header, specification
-// sidebar with links and a sticky contents list, the long-form body and a link to the next entry.
+// Frame of a project case study: header, specification sidebar with links and a sticky
+// contents list, the long-form body and a link to the next case study.
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from './Arrow.astro';
+import StatusBadge from './StatusBadge.astro';
+import type { StatusId } from '../data/status';
 import { url } from '../lib/url';
 
 interface Props {
@@ -11,8 +13,8 @@ interface Props {
   summary: string;
   draft: boolean;
   back: { href: string; label: string };
-  reference: string;
   kicker: string;
+  status: StatusId;
   specs: ReadonlyArray<readonly [string, string]>;
   tagRows?: ReadonlyArray<{ label: string; items: readonly string[]; accent?: boolean }>;
   links?: ReadonlyArray<{ href: string; label: string; solid?: boolean }>;
@@ -20,8 +22,9 @@ interface Props {
   next?: { href: string; title: string; label: string };
 }
 
-const { title, summary, draft, back, reference, kicker, specs, tagRows = [], links = [], headings, next } = Astro.props;
+const { title, summary, draft, back, kicker, status, specs, tagRows = [], links = [], headings, next } = Astro.props;
 const contents = headings.filter((heading) => heading.depth === 2);
+const external = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <BaseLayout title={title} description={summary} ogType="article" noindex={draft}>
@@ -30,19 +33,19 @@ const contents = headings.filter((heading) => heading.depth === 2);
       draft && (
         <aside class="draft-note" aria-label="Draft preview">
           <span class="badge">Draft</span>
-          <p>Development preview. Drafts are left out of the production build, the CV and the coverage matrix until <code>draft: true</code> is removed.</p>
+          <p>Development preview. Drafts are left out of the production build and the CV until <code>draft: true</code> is removed.</p>
         </aside>
       )
     }
 
-    <nav class="mono crumbs" aria-label="Breadcrumb">
+    <nav class="crumbs" aria-label="Breadcrumb">
       <a href={url(back.href)}><Arrow direction="left" /> {back.label}</a>
     </nav>
 
     <header class="head">
       <p class="kind">
-        <span class="ref">{reference}</span>
-        <span class="mono">{kicker}</span>
+        <span class="chip">{kicker}</span>
+        <StatusBadge status={status} />
       </p>
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
@@ -82,7 +85,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
           <div class="links">
             {links.map((link) => (
               <a class:list={['button', { 'button--solid': link.solid }]} href={url(link.href)}>
-                {link.label} <Arrow />
+                {link.label} <Arrow direction={external(link.href) ? 'out' : 'right'} />
               </a>
             ))}
           </div>
@@ -113,7 +116,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
 
       {
         next && (
-          <a class="next panel" href={url(next.href)}>
+          <a class="next panel selectable" href={url(next.href)}>
             <span class="mono muted">{next.label}</span>
             <span class="next-title">
               {next.title} <Arrow />
@@ -152,6 +155,8 @@ const contents = headings.filter((heading) => heading.depth === 2);
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    font-size: 0.94rem;
+    font-weight: 500;
     text-decoration: none;
     color: var(--muted);
   }
@@ -164,20 +169,19 @@ const contents = headings.filter((heading) => heading.depth === 2);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 14px;
-    color: var(--muted);
+    gap: 8px 16px;
   }
 
   h1 {
-    margin-top: 18px;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
+    margin-top: 22px;
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
   }
 
   .summary {
     margin-top: 22px;
-    max-width: 54ch;
+    max-width: 56ch;
     font-size: clamp(1.1rem, 1.8vw, 1.28rem);
     line-height: 1.5;
     color: var(--muted);
@@ -211,11 +215,9 @@ const contents = headings.filter((heading) => heading.depth === 2);
     gap: 8px;
     padding: 24px 28px;
     text-decoration: none;
-    transition: border-color 0.15s ease;
   }
 
   .next:hover {
-    border-color: var(--accent-line);
     color: var(--ink);
   }
 
@@ -223,9 +225,10 @@ const contents = headings.filter((heading) => heading.depth === 2);
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   .next:hover .next-title {

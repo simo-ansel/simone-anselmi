@@ -1,19 +1,32 @@
 ---
 // One-page résumé generated from the same data as the rest of the site, so it never goes
 // out of sync. On screen it is a paper sheet; printing it ("Save as PDF") produces a clean A4.
+// It states real work only: no drafts, no placeholders, no planned skills.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import { getProjects, getWargames, levelRange } from '../lib/content';
-import { education, experience, profile, skills } from '../data/profile';
+import { getProjects } from '../lib/content';
+import { experience, profile } from '../data/profile';
+import { education, internship, unityLearn } from '../data/learning';
+import { LEVEL_IDS, levels, skillGroups } from '../data/skills';
+import { statusLabel } from '../data/status';
+import { projectTypeLabel } from '../data/project-types';
 import { url } from '../lib/url';
 
-// The CV states finished work only: drafts are excluded even in development.
-// The limits keep it on one A4 page; the site lists everything.
-const CV_PROJECTS = 3;
-const CV_WARGAMES = 6;
-const projects = (await getProjects({ drafts: false })).slice(0, CV_PROJECTS);
-const allWargames = await getWargames({ drafts: false });
-const wargames = allWargames.slice(0, CV_WARGAMES);
+// The limit keeps the CV on one A4 page; the site lists everything.
+const CV_PROJECTS = 4;
+const projects = (await getProjects({ drafts: false, placeholders: false })).slice(0, CV_PROJECTS);
+
+// Skills grouped by level, highest first; planned items are left out.
+const allSkills = skillGroups.flatMap((group) => group.skills);
+const skillRows = [...LEVEL_IDS]
+  .reverse()
+  .filter((id) => id !== 'planned')
+  .map((id) => ({ label: levels[id].label, items: allSkills.filter((skill) => skill.level === id).map((skill) => skill.name) }))
+  .filter((row) => row.items.length > 0);
+
+// Courses that have started; planned ones are part of the plan, not of the CV.
+const pathways = unityLearn.pathways.filter((pathway) => pathway.status !== 'planned');
+
 const shortUrl = (link: string) => link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 // Address of the site as printed on the CV, base path included: simo-ansel.github.io/simone-anselmi
 const site = shortUrl(new URL(url('/'), Astro.site).href);
@@ -21,7 +34,7 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
 
 <BaseLayout title="CV" description={`One-page résumé of ${profile.name}: ${profile.role}.`} bare>
   <div class="toolbar wrap">
-    <a class="mono" href={url('/')}><Arrow direction="left" /> Back to site</a>
+    <a href={url('/')}><Arrow direction="left" /> Back to site</a>
     <button class="button button--solid" type="button" id="print">Print / Save as PDF</button>
   </div>
 
@@ -53,7 +66,7 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
             <div class="item">
               <h3>
                 {entry.data.title}
-                <span class="muted"> · {entry.data.category} · {entry.data.stack.slice(0, 5).join(', ')}</span>
+                <span class="muted"> · {projectTypeLabel(entry.data.type)} · {entry.data.stack.slice(0, 5).join(', ')}</span>
               </h3>
               <p>
                 {entry.data.summary}
@@ -69,38 +82,14 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
       </div>
     </section>
 
-    {
-      wargames.length > 0 && (
-        <section class="block">
-          <h2>Wargames</h2>
-          <div class="items">
-            <ul class="wargames">
-              {wargames.map((entry) => (
-                <li>
-                  <strong>{entry.data.title}</strong>
-                  <span class="muted"> · {entry.data.platform} · {levelRange(entry).toLowerCase()}</span>
-                  <span class="sep"> — </span>
-                  {entry.data.focus}
-                </li>
-              ))}
-            </ul>
-            <p class="muted small">
-              {allWargames.length > wargames.length ? `All ${allWargames.length} write-ups` : 'Write-ups'} at{' '}
-              <a href={url('/wargames/')}>{site}/wargames</a>
-            </p>
-          </div>
-        </section>
-      )
-    }
-
     <section class="block">
       <h2>Skills</h2>
       <dl class="skills">
         {
-          skills.map((group) => (
+          skillRows.map((row) => (
             <>
-              <dt>{group.label}</dt>
-              <dd>{group.items.join(' · ')}</dd>
+              <dt>{row.label}</dt>
+              <dd>{row.items.join(' · ')}</dd>
             </>
           ))
         }
@@ -116,11 +105,24 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
           education.map((e) => (
             <div class="item">
               <h3>
-                {e.title} <span class="muted">· {e.place}</span>
+                {e.title} <span class="muted">· {e.place}{e.status !== 'completed' && ` · ${statusLabel(e.status).toLowerCase()}`}</span>
               </h3>
-              <p>{e.subjects.join(' · ')}</p>
+              <p>
+                {e.note && <span>{e.note} </span>}
+                {e.subjects.join(' · ')}
+              </p>
             </div>
           ))
+        }
+        {
+          pathways.length > 0 && (
+            <div class="item">
+              <h3>
+                {unityLearn.provider} pathways <span class="muted">· online courses</span>
+              </h3>
+              <p>{pathways.map((pathway) => `${pathway.title} (${statusLabel(pathway.status).toLowerCase()})`).join(' · ')}</p>
+            </div>
+          )
         }
       </div>
     </section>
@@ -128,6 +130,15 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
     <section class="block">
       <h2>Experience</h2>
       <div class="items">
+        <div class="item">
+          <h3>
+            {internship.title}
+            <span class="muted">
+              {internship.organization && ` · ${internship.organization}`} · {statusLabel(internship.status).toLowerCase()}
+            </span>
+          </h3>
+          <p>{internship.outcomes.length > 0 ? internship.outcomes.join(' ') : internship.description}</p>
+        </div>
         {
           experience.map((e) => (
             <div class="item">
@@ -174,7 +185,7 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
     --sheet-ink: #12161b;
     --sheet-muted: #4f5964;
     --sheet-line: #d5dae0;
-    --sheet-accent: #08734d;
+    --sheet-accent: #a8430f;
 
     max-width: 210mm;
     margin: 0 auto 64px;
@@ -211,6 +222,7 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
   }
 
   h1 {
+    font-family: var(--font-display);
     font-size: 2.3rem;
     line-height: 1;
     letter-spacing: -0.035em;
@@ -226,7 +238,14 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
     color: var(--sheet-accent);
   }
 
+  /* The name block gives way (the role line wraps) before the contacts drop below it. */
+  .cv-head > div {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
   .contact {
+    flex: none;
     list-style: none;
     font-size: 0.82rem;
     line-height: 1.5;
@@ -265,6 +284,7 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
   }
 
   h3 {
+    font-family: var(--font-sans);
     font-size: 0.96rem;
     letter-spacing: 0;
     line-height: 1.35;
@@ -280,24 +300,6 @@ const site = shortUrl(new URL(url('/'), Astro.site).href);
     font-size: 0.8em;
     color: var(--sheet-muted) !important;
     white-space: nowrap;
-  }
-
-  .wargames {
-    list-style: none;
-    display: grid;
-    gap: 2px;
-  }
-
-  .wargames strong {
-    font-weight: 600;
-  }
-
-  .sep {
-    color: var(--sheet-muted);
-  }
-
-  .small {
-    font-size: 0.82rem;
   }
 
   .skills {

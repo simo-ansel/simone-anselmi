@@ -1,9 +1,12 @@
 ---
-// The visual of a project: its raster `cover` (screenshot, photo) or its SVG `illustration`.
+// The visual of a project: its raster `cover` (screenshot, render) or its SVG `illustration`.
 // `thumb` is the decorative thumbnail inside a project card, whose link already names the
 // project; `cover` is the lead figure of the case study, with alt text and caption.
+// A placeholder gets a dashed wireframe cube instead, the way an editor draws an object that
+// is not there yet; a real project without a cover gets an empty viewport with its type.
 import { Image } from 'astro:assets';
 import Diagram from './Diagram.astro';
+import { projectTypeLabel } from '../data/project-types';
 import type { Project } from '../lib/content';
 
 interface Props {
@@ -12,20 +15,24 @@ interface Props {
 }
 
 const { project, variant } = Astro.props;
-const { cover, illustration, coverAlt, coverCaption, category } = project.data;
+const { cover, illustration, coverAlt, coverCaption, type, placeholder } = project.data;
 ---
 
 {
   variant === 'thumb' ? (
-    <div class="visual visual--thumb">
-      {cover ? (
+    <div class:list={['visual', 'visual--thumb', { 'visual--empty': placeholder || !(cover || illustration) }]}>
+      {placeholder ? (
+        <svg class="wire" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+          <ellipse class="wire-floor" cx="160" cy="158" rx="118" ry="24" />
+          <path class="wire-hidden" d="M150 44v58M150 102l-44 26M150 102l64 22" />
+          <path class="wire-edge" d="M150 44l64 22-44 26-64-22zM106 70v58l64 22 44-26V66M170 92v58" />
+        </svg>
+      ) : cover ? (
         <Image src={cover} alt="" widths={[420, 840]} sizes="(min-width: 760px) 420px, 100vw" />
       ) : illustration ? (
         <Diagram name={illustration} />
       ) : (
-        <div class="placeholder">
-          <span class="mono">{category}</span>
-        </div>
+        <span class="mono empty-label">{projectTypeLabel(type)}</span>
       )}
     </div>
   ) : (
@@ -49,34 +56,75 @@ const { cover, illustration, coverAlt, coverCaption, category } = project.data;
     position: relative;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
     background: var(--bg-elev);
   }
 
-  .visual--thumb :global(img) {
+  .visual--thumb :global(img),
+  .visual--thumb :global(.diagram-art) {
     width: 100%;
     height: 100%;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .visual--thumb :global(img) {
     object-fit: cover;
     object-position: top left;
   }
 
-  .visual--thumb :global(.diagram-art),
   .visual--thumb :global(.dg) {
     width: 100%;
     height: 100%;
   }
 
-  .placeholder {
-    height: 100%;
+  /* An empty viewport: dotted grid, nothing rendered yet. */
+  .visual--empty {
     display: grid;
     place-items: center;
-    background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 9px);
+    background-color: transparent;
+    background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    background-position: center;
+  }
+
+  .empty-label {
     color: var(--muted);
+  }
+
+  .wire {
+    width: min(78%, 300px);
+    height: auto;
+    overflow: visible;
+  }
+
+  .wire path,
+  .wire ellipse {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .wire-edge {
+    stroke: var(--muted);
+    stroke-width: 1.4;
+    stroke-dasharray: 6 5;
+  }
+
+  .wire-hidden {
+    stroke: var(--faint);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 5;
+  }
+
+  .wire-floor {
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 6;
   }
 
   .visual--cover .frame {
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background: var(--bg-elev);
     overflow: hidden;
   }

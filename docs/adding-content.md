@@ -1,136 +1,133 @@
 # Adding content
 
-Routine changes are limited to three things: a new project, a new wargame write-up, or a new
-CV entry. Each one is a single file to create or edit.
+Routine changes are one file each: a project, a skill level, a course or internship status, or a
+CV entry.
 
-## Drafts
+## Projects
 
-Both collections accept `draft: true`.
+Every project lives in `src/content/projects/<slug>.md`, whatever it is: a game, a gameplay
+prototype, an interactive 3D application, a simulation, a VR/AR experience or a software
+application. The slug becomes the URL of the case study: `/projects/<slug>/`.
 
-| | `npm run dev` | Production build, CV, coverage matrix |
+Projects are listed by `order` (1 = first), real projects before placeholders. The home page shows
+the first six; the CV the first four real ones.
+
+```markdown
+---
+title: ProjectName
+summary: One or two sentences: what it is and why it matters. Also used in the CV.
+order: 1
+type: prototype            # see "Types" below
+status: completed          # completed · in-progress · planned
+stack: ['Unity', 'C#', 'Blender']
+highlights:                # optional: 2 to 4 short points, shown on the projects page
+  - First notable property
+  - Second notable property
+repo: https://github.com/simo-ansel/<repo>        # optional
+demo: https://<user>.itch.io/<game>               # optional: playable build, video or store page
+cover: ../../assets/work/<screenshot>.png         # a raster image (screenshot, render), or:
+# illustration: projectname-cover                 # an SVG in src/assets/diagrams/ (not both)
+coverAlt: 'What the cover shows, for people who cannot see it.'
+coverCaption: 'Fig. 1 · Short caption shown under the cover.'
+specs:                     # optional rows in the case study sidebar
+  - ['Engine', 'Unity 6']
+  - ['Platform', 'Windows, WebGL']
+# draft: true
+---
+
+## Overview
+## Gameplay / Features
+## Technical design
+## What I learned
+## Limitations
+```
+
+Required fields: `title`, `summary`, `order`, `type`, `status`, `stack`. A cover needs `coverAlt`.
+
+**The body is optional.** A project whose Markdown body is empty gets a card but no page; write
+the case study when there is something worth reading, and the card becomes clickable by itself.
+
+### Types
+
+Defined in `src/data/project-types.ts`; a new type is one entry there.
+
+| id | Tag shown |
+|---|---|
+| `game` | Game |
+| `prototype` | Gameplay prototype |
+| `interactive` | Interactive application |
+| `3d` | 3D project |
+| `simulation` | Simulation |
+| `xr` | VR / AR |
+| `desktop` | Desktop application |
+| `web` | Web application |
+| `tool` | Linux tool |
+
+### Placeholders
+
+`placeholder: true` marks a reserved slot for work that does not exist yet. It is drawn as a
+dashed "Upcoming" card with a wireframe cube, without a page, a cover or links, and the CV skips
+it. The schema refuses a placeholder that is `completed` or that has a repo, demo or cover.
+
+To publish the real project: remove `placeholder: true` (or replace the file), set the real
+title, summary, stack, status and cover, and write the case study. To drop a slot, delete its
+file.
+
+### Drafts
+
+| | `npm run dev` | Production build and CV |
 |---|---|---|
 | `draft: true` | Shown, with a "Draft" badge | Left out entirely: no page, no card, no sitemap entry |
 | no `draft` | Shown | Shown |
 
-Keep an entry as a draft until it is finished. Files whose name starts with `_` are ignored
-everywhere, even by `npm run dev`.
+Files whose name starts with `_` are ignored everywhere, even by `npm run dev`.
 
-## Security domains
+## Skills
 
-Every project and wargame lists the security domains it gives evidence for, in `domains`.
-The coverage matrix on the home page is built from those lists, so a new entry appears in it
-automatically. The available ids are defined in `src/data/domains.ts`:
+`src/data/skills.ts` lists each technology with a `level` and the `evidence` behind it. The scale,
+lowest first:
 
-| id | Domain |
-|---|---|
-| `hardening` | System hardening |
-| `monitoring` | Monitoring & detection |
-| `linux` | Linux & privilege escalation |
-| `network` | Networking & protocols |
-| `web` | Web application security |
-| `exploitation` | Reverse engineering & exploitation |
-| `crypto` | Cryptography & cryptanalysis |
+| id | Shown as | Meaning |
+|---|---|---|
+| `planned` | Planned | Part of the learning path or the internship, not started yet |
+| `learning` | Currently learning | Being studied now, through courses and exercises |
+| `familiarity` | Familiarity | Studied and used in coursework or small exercises |
+| `working` | Working knowledge | Used comfortably in coursework and projects |
+| `project` | Project experience | Used in a finished project with public source code |
 
-A new domain (for example cloud security or forensics) is one entry in that file. A domain
-without any published evidence is never shown.
+Move a skill up when the evidence changes, and update `evidence` with it (for example
+`'Unity Learn pathways'` → `'Gameplay prototype'`). The CV lists everything from
+`learning` upwards, grouped by level.
 
-## A new project
+## Courses, degree and internship
 
-Create `src/content/projects/<slug>.md`. The slug becomes the URL: `/projects/<slug>/`.
-Projects are listed by `order` (1 = first); the home page features the first three and the CV
-the first three as well.
+`src/data/learning.ts`:
 
-```markdown
----
-title: ToolName
-summary: One or two sentences: what it is and why it matters. Also used in the CV.
-order: 3
-category: Network security
-domains: [network, monitoring]
-stack: ['Python', 'Scapy', 'Docker']
-highlights:                     # 2 to 4 short points for the project card
-  - First notable property
-  - Second notable property
-repo: https://github.com/simo-ansel/<repo>
-illustration: toolname-cover    # SVG in src/assets/diagrams/, or:
-# cover: ../../assets/work/<screenshot>.png   # a raster image (not both)
-coverAlt: 'What the cover shows, for people who cannot see it.'
-coverCaption: 'Fig. 1 · Short caption shown under the cover.'
-specs:
-  - ['Platforms', 'Linux']
-  - ['Licence', 'MIT']
-# draft: true
----
-
-## Overview
-## Threat model
-## Architecture
-## Engineering decisions
-## Verification
-## Limitations
-```
-
-Required fields: `title`, `summary`, `order`, `category`, `domains`, `stack`. A cover needs
-`coverAlt`. Write only what the project really does and how it was really verified.
-
-## A new wargame write-up
-
-Create `src/content/wargames/<slug>.md`. Write-ups are grouped by `platform` and sorted by
-`order` within it; their references (WG-01, WG-02…) follow that order.
-
-```markdown
----
-title: Behemoth
-platform: OverTheWire           # see src/data/platforms.ts
-order: 6
-focus: Binary exploitation
-summary: One or two sentences shown on cards and in the CV.
-domains: [exploitation]
-levels: [0, 7]                  # first and last level covered, inclusive
-techniques: ['Format string attacks', 'Return-to-libc']   # most significant first
-tools: ['gdb', 'pwntools']
-url: https://overthewire.org/wargames/behemoth/
-# writeup: https://github.com/simo-ansel/<repo>   # optional: full notes and scripts
-# draft: true
----
-
-## Overview
-## Technique map
-## Selected write-ups
-## Defensive takeaways
-```
-
-Rules for write-ups:
-
-- **No secrets.** Never publish level passwords, keys, PINs, recovered plaintexts or values
-  that hand out the answer. Explain the vulnerability and the method.
-- **No ready-to-run payloads** for memory-corruption levels: describe the layout instead.
-- **Close with the defence**: what would have stopped the attack on a real system.
-
-A platform that is not in `src/data/platforms.ts` still works (its write-ups are grouped under
-its name); adding it there gives it a description and a link on the wargames page.
+- `unityLearn.pathways`: set each `status` to `planned`, `in-progress` or `completed`. The track
+  and the progress bar on the home page follow; the CV lists the pathways that have started.
+- `education`: the degree's `status` and `note` (for example, remove the remaining exam once
+  passed and set `status: 'completed'`).
+- `internship`: set `status`, then fill in `organization`, `outcomes` and `stack` once they can
+  be shared. While it is `planned` the card is dashed and shows only the general description.
 
 ## Links inside the text
 
-Link to other pages of the site with root-relative paths, such as `[HardServer](/projects/server-hardening/)`.
+Link to other pages of the site with root-relative paths, such as `[ArchiveDocs](/projects/archive-docs/)`.
 The site's base path (`/simone-anselmi`) is added at build time, so the links keep working if
 the site moves to a custom domain. In `.astro` files, wrap internal paths in `url()` from
 `src/lib/url.ts`.
 
-## A new CV entry
+## CV entries
 
-Edit `src/data/profile.ts`:
-
-- `skills`: add an item to a row, or a new row. List only what a project, a write-up or
-  coursework backs up.
-- `education` and `experience`: add an object to the list, without dates.
+Work experience lives in `experience` in `src/data/profile.ts`; education, courses and the
+internship in `src/data/learning.ts`. Do not add dates: statuses say where things stand.
 
 ## Before publishing
 
 1. `npm run build` must pass: it type-checks the code and validates every frontmatter field.
-2. `npm run preview`, then check the new page, the home page and the coverage matrix.
-3. Open `/cv/` and check that **Print / Save as PDF** still fits on one A4 page. The CV shows
-   the first three projects and the first six write-ups; shorten a summary if it overflows.
+2. `npm run preview`, then check the new page, the home page and the project page.
+3. Open `/cv/` and check that **Print / Save as PDF** still fits on one A4 page. Shorten a
+   summary if it overflows.
 
 ## Diagrams
 
@@ -147,7 +144,10 @@ palette. To keep that working:
 Place a diagram in the Markdown text with a figure marker, without blank lines inside it:
 
 ```html
-<figure data-diagram="stack-overflow-payload">
-<figcaption>Fig. 1 · Caption text.</figcaption>
+<figure data-diagram="self-assessment-architecture">
+<figcaption>Fig. 2 · Caption text.</figcaption>
 </figure>
 ```
+
+For games and 3D work, a raster `cover` (a screenshot or a render) usually says more than a
+diagram; put it in `src/assets/work/` and Astro generates the responsive sizes.

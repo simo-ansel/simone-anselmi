@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
@@ -17,7 +18,7 @@ interface Props {
   noindex?: boolean;
   /** Plain layout without site header and footer, used by the printable CV. */
   bare?: boolean;
-  /** Open Graph type: `article` for case studies and write-ups, `website` otherwise. */
+  /** Open Graph type: `article` for case studies, `website` otherwise. */
   ogType?: 'website' | 'article' | 'profile';
 }
 
@@ -31,17 +32,8 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  description: profile.intro,
-  knowsAbout: [
-    'Cybersecurity',
-    'Linux security',
-    'System hardening',
-    'Security monitoring',
-    'Web application security',
-    'Binary exploitation',
-    'Reverse engineering',
-    'Cryptanalysis',
-  ],
+  description: profile.tagline,
+  knowsAbout: ['Software development', 'Game development', 'Real-time 3D', 'Physics simulation', 'Virtual reality', 'Augmented reality'],
   url: new URL(url('/'), Astro.site).href,
   email: `mailto:${profile.email}`,
   sameAs: [profile.github, profile.linkedin],
@@ -59,7 +51,7 @@ const personSchema = {
     <meta name="author" content={profile.name} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0d11" />
+    <meta name="theme-color" content="#0b0c10" />
 
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={url('/favicon.ico')} sizes="32x32" />
@@ -74,7 +66,7 @@ const personSchema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta property="og:image:alt" content={`${profile.name}: ${profile.headline}`} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />

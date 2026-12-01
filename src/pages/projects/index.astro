@@ -9,12 +9,12 @@ const projects = await getProjects();
 
 <BaseLayout
   title="Projects"
-  description="Security tools by Simone Anselmi: Linux server hardening and security monitoring, each documented as a case study with its threat model, design decisions and verification."
+  description="Projects by Simone Anselmi: games and gameplay prototypes, interactive 3D, simulations and software applications, each with its stack, status and source code."
 >
   <PageHead
-    path="projects"
+    label="Selected work"
     title="Projects"
-    lead="Security tools built end to end. Each case study covers the threat the tool addresses, the design decisions behind it and how it is verified."
+    lead="Everything I build, in one collection: games and prototypes, interactive 3D, simulations, VR/AR and software applications. Finished projects link to their source code and, when there is one, to a case study on how they were built."
   />
   <div class="wrap">
     <ProjectList projects={projects} layout="rows" titleTag="h2" />

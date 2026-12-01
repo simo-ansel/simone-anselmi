@@ -1,19 +1,21 @@
 // Single source of truth for personal data, shared by the home page, the CV and the page metadata.
-// Keep it timeless: no dates, no "currently", no availability or job-search status.
-// List only skills that a project, a wargame write-up or coursework can back up in an interview.
+// Write what is true today: no invented experience, no inflated titles. Skills, courses and the
+// internship carry an explicit level or status in src/data/skills.ts and src/data/learning.ts.
 
 export const profile = {
   name: 'Simone Anselmi',
-  role: 'Cybersecurity · Computer Science',
-  headline: 'Securing Linux systems by understanding how they are attacked.',
+  /** Short role line: page titles, footer, CV header, Open Graph image. */
+  role: 'Software Developer · Game Development & Real-Time 3D',
+  headline: 'Building interactive worlds & real-time software.',
+  tagline: 'Software developer focused on game development, real-time 3D and immersive technologies.',
   intro:
-    'I build tools that harden and monitor Linux servers, and I practise offensive security across web applications, binaries and cryptography, to know exactly what those defences are up against.',
+    'I am a Computer Science student who builds software and is taking it into games and real-time 3D: gameplay systems, interactive applications, physics simulation and immersive experiences.',
   /** Default meta description for search engines and link previews. */
   description:
-    'Simone Anselmi, cybersecurity: open-source tools for Linux hardening and security monitoring, and write-ups of offensive security wargames covering web exploitation, binary exploitation, reverse engineering and cryptanalysis.',
+    'Simone Anselmi, software developer focused on game development, real-time 3D and immersive technologies: projects, skills and learning path with Unity, C# and C++.',
   /** Professional summary at the top of the CV. */
   summary:
-    'Computer Science background at the University of Parma, focused on cybersecurity. I build open-source Bash tools that harden Linux servers and monitor their security events, and I train on offensive security wargames covering web application vulnerabilities, binary exploitation, reverse engineering and classical cryptanalysis. Every exercise is documented as a write-up: the vulnerability, the exploitation path and the defensive lesson.',
+    'Computer Science student at the University of Parma, in the final stage of the degree, focused on game development and real-time 3D. Software projects with public source code in C#, PHP and JavaScript, and Bash, built with modular architectures, automated tests and continuous integration. Learning Unity through the Unity Learn pathways, with physics simulation and VR/AR as the next steps.',
   email: 'simone.anse@gmail.com',
   github: 'https://github.com/simo-ansel',
   githubHandle: 'simo-ansel',
@@ -23,113 +25,38 @@ export const profile = {
   languages: 'Italian (native), English (working)',
 } as const;
 
+/**
+ * The professional direction as one connected path, shown under the hero. These are areas of
+ * focus, not claimed skills: levels live in src/data/skills.ts.
+ */
+export const focusPath = [
+  { title: 'Software development', text: 'Architecture, testing and version control: the foundation the rest stands on.' },
+  { title: 'Game development', text: 'Gameplay systems and mechanics, built with Unity and C#.' },
+  { title: 'Real-time 3D', text: 'Interactive scenes, cameras and lighting that respond at frame rate.' },
+  { title: 'VR / AR & simulation', text: 'Immersive applications and physics simulation, in games and beyond.' },
+] as const;
+
 /** About section of the home page. */
 export const about = {
-  lede: 'Good defence starts with knowing the attack.',
+  lede: 'Games, simulations and immersive applications are the same kind of software: real-time systems that react to people.',
   paragraphs: [
-    'My work sits on both sides of Linux security. On the defensive side I build tools that harden servers and watch their logs. On the offensive side I work through wargames covering web applications, memory corruption, reverse engineering and classical cryptography, and write up each one.',
-    'The two feed each other. Exploiting a SUID binary or a predictable session ID shows exactly which control would have stopped it; building those controls shows how hard they are to get right without breaking the system they protect.',
-    'The foundation is computer science: operating systems, computer networks, computer architecture and databases, the layers every attack and every defence ultimately runs on.',
+    'I study Computer Science at the University of Parma. Most of what I have built so far is software outside games: a desktop archive in C#, a web platform, Linux tools. Each one taught the same lessons: clear architecture, automated tests and code that keeps working once it leaves my hands.',
+    'My goal is to work on games and interactive applications, contributing to the systems, mechanics and environments they are made of. Unity and C# are where I start; C++, physics simulation and VR/AR are where the path continues, through coursework, the Unity Learn pathways and a university internship in 3D simulation.',
+    'A gameplay loop, a physics step and a VR interaction have more in common than it seems: code that runs every frame, has to stay readable and deserves the same engineering as any other software.',
   ],
 } as const;
 
-export const principles = [
-  {
-    title: 'Learn the attack first',
-    text: 'Every control I configure answers a technique I have practised against. A defence is only as good as the threat model behind it.',
-  },
-  {
-    title: 'Change systems safely',
-    text: 'Check before acting, validate before applying, keep a way back. A hardening step that can lock you out is a liability, not a control.',
-  },
-  {
-    title: 'Signal over noise',
-    text: 'An alert that fires every hour gets ignored. Monitoring should surface what needs a human and stay quiet otherwise.',
-  },
-  {
-    title: 'Explain the why',
-    text: 'A write-up records the vulnerability, the exploitation path and the fix, not just the answer. Understanding is what transfers to the next target.',
-  },
+/** Areas of interest: what I want to work on, not a list of skills. */
+export const interests = [
+  { title: 'Gameplay programming', text: 'Player controls, game rules and the systems that make a mechanic feel right.' },
+  { title: 'Game development', text: 'The whole loop of making a game: prototype, implement, playtest, iterate.' },
+  { title: 'Real-time 3D', text: 'Scenes, cameras, lighting and rendering at interactive frame rates.' },
+  { title: 'Physics & simulation', text: 'Rigid bodies, collisions and numerical integration, for games and engineering.' },
+  { title: 'VR / AR development', text: 'Interaction design and the performance budget of immersive applications.' },
+  { title: 'Software engineering', text: 'Architecture, testing and tooling that keep a project maintainable as it grows.' },
 ] as const;
 
-/** Skills and tools. Each row is backed by the projects, the wargame write-ups or coursework. */
-export const skills: ReadonlyArray<{ label: string; items: readonly string[] }> = [
-  {
-    label: 'Linux security',
-    items: [
-      'OpenSSH hardening',
-      'SSH certificate authorities',
-      'firewalld and UFW',
-      'Fail2Ban',
-      'auditd',
-      'Kernel hardening (sysctl)',
-      'Log analysis (journald, auth logs, auditd)',
-      'systemd',
-    ],
-  },
-  {
-    label: 'Web application security',
-    items: [
-      'SQL injection (classic, boolean and time-based blind)',
-      'Command injection',
-      'File inclusion and log poisoning',
-      'File upload bypasses',
-      'Session management flaws',
-      'Insecure deserialization',
-      'PHP type juggling',
-    ],
-  },
-  {
-    label: 'Exploitation & reversing',
-    items: [
-      'Stack buffer overflows',
-      'Shellcode and NOP sleds',
-      'x86 assembly',
-      'GDB',
-      'ltrace and strings',
-      'SUID privilege escalation',
-      'Symlink and TOCTOU attacks',
-    ],
-  },
-  {
-    label: 'Cryptanalysis',
-    items: ['Frequency analysis', 'Vigenère and Kasiski examination', 'Known- and chosen-plaintext attacks', 'XOR keystream recovery'],
-  },
-  {
-    label: 'Networking',
-    items: ['TCP/IP', 'TLS', 'SSH', 'nmap', 'netcat', 'openssl s_client'],
-  },
-  {
-    label: 'Programming',
-    items: ['Bash', 'Python', 'C', 'C++', 'SQL', 'PHP'],
-  },
-  {
-    label: 'Tools',
-    items: ['Burp Suite', 'curl', 'Git', 'Docker', 'ShellCheck', 'cron'],
-  },
-];
-
-export const education = [
-  {
-    title: 'Computer Science',
-    place: 'University of Parma',
-    subjects: [
-      'Operating systems',
-      'Computer networks',
-      'Computer architecture',
-      'Databases',
-      'Software engineering',
-      'Algorithms and data structures',
-      'Parallel programming',
-    ],
-  },
-  {
-    title: 'Diploma in Electrotechnics and Electronics',
-    place: 'IIS Janello Torriani, Cremona',
-    subjects: ['Electrical engineering', 'Electronics', 'Relay logic', 'Wiring'],
-  },
-] as const;
-
+/** Work experience for the CV. Professional work in games or 3D goes here once it happens. */
 export const experience = [
   {
     title: 'Work placement, electrical installations',

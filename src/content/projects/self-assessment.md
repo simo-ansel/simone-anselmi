@@ -1,11 +1,14 @@
 ---
 title: Self-assessment quiz platform
 summary: A web application where teachers create quizzes and students take them and assess their own open answers. PHP and JavaScript without frameworks, a JSON REST API, Model-View-Presenter on both sides and a MySQL schema that keeps the data consistent.
-order: 6
-category: Web application
-track: engineering
+order: 2
+type: web
 status: completed
 stack: ['PHP', 'JavaScript', 'MySQL', 'REST', 'Docker']
+highlights:
+  - Frontend and backend share nothing but a JSON REST API
+  - Model-View-Presenter on both sides, Strategy for grading
+  - 25 automated tests; the whole system starts with one command
 repo: https://github.com/simo-ansel/SelfAssessment
 cover: ../../assets/work/self-assessment-quiz.png
 coverAlt: 'A quiz in progress: a multiple-choice question with one answer selected, and an open question where the student compares their answer with the expected one and marks it as wrong.'

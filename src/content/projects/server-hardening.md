@@ -1,9 +1,9 @@
 ---
 title: HardServer
 summary: A Bash tool that applies a hardened security baseline to Linux servers without risking a lockout. It checks before acting, validates every change and can undo all of them.
-order: 1
-category: Linux server hardening
-domains: [hardening, network]
+order: 3
+type: tool
+status: completed
 stack: ['Bash', 'OpenSSH', 'firewalld / UFW', 'Fail2Ban', 'auditd', 'sysctl']
 highlights:
   - Refuses any change that would lock the admin out of SSH
@@ -47,7 +47,7 @@ Each control answers a specific way a server gets attacked or abused.
 | Link protection | `fs.protected_symlinks`, `fs.protected_hardlinks` | Symlink and hardlink attacks in world-writable directories |
 | Security updates | `unattended-upgrades` or `dnf-automatic`, set to install security updates | Known vulnerabilities that already have a patch |
 
-The link protection row is the defensive side of an attack practised in the [Leviathan](/wargames/leviathan/) write-up: a privileged program that reads a fixed path in `/tmp`, redirected to a protected file through a symlink. With `fs.protected_symlinks=1` the kernel refuses to follow that link.
+The link protection row stops a classic local attack: a privileged program that reads a fixed path in `/tmp`, redirected to a protected file through a symlink. With `fs.protected_symlinks=1` the kernel refuses to follow that link.
 
 ## Architecture
 

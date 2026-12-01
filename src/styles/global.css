@@ -1,45 +1,59 @@
 /*
-  Art direction: a security operations console, kept professional.
-  Graphite surfaces, hairline borders, monospaced labels and a single phosphor-green signal
-  colour, used sparingly, like the one highlighted path in an incident timeline.
-  The site is dark by design; the printable CV switches to its own paper palette.
+  Art direction: the viewport of a 3D editor, laid out like an editorial page.
+  Graphite surfaces like a scene view, hairline grids, monospaced UI labels and one warm
+  "selection" orange for whatever is interactive: the colour editors use to outline the
+  selected object. Dashed outlines mean "not built yet", like ghosted objects in a scene.
+  Status colours (green done, blue in progress) and the X/Y/Z axis colours appear only where
+  they carry meaning. The site is dark by design; the printable CV has its own paper palette.
 */
 
 :root {
-  --bg: #0a0d11;
-  --bg-elev: #0d1116;
-  --surface: #11161d;
-  --surface-strong: #18202a;
-  --ink: #e6ebf0;
-  --muted: #95a2ae;
-  --faint: #5f6b78; /* secondary strokes in diagrams, never body text */
-  --line: #1e2630;
-  --line-strong: #2e3946;
-  --accent: #3ee6a6;
-  --accent-text: #52eeb4; /* text on the dark background, contrast well above 4.5:1 */
-  --accent-ink: #03140d; /* text on an accent fill */
-  --accent-wash: rgb(62 230 166 / 0.08);
-  --accent-line: rgb(62 230 166 / 0.38);
-  --warn: #f3b955;
-  --danger: #ff7a70;
-  --grid: rgb(230 235 240 / 0.04);
-  --hatch: rgb(230 235 240 / 0.05);
+  --bg: #0b0c10;
+  --bg-elev: #0f1116;
+  --surface: #14161d;
+  --surface-strong: #1b1e27;
+  --ink: #eef0f4;
+  --muted: #9ca3af;
+  --faint: #5c6370; /* decorative strokes and disabled marks, never body text */
+  --line: #20232c;
+  --line-strong: #2f3341;
+
+  --accent: #ff7a45;
+  --accent-text: #ff9466; /* text on the dark background, contrast above 7:1 */
+  --accent-ink: #1c0b03; /* text on an accent fill */
+  --accent-wash: rgb(255 122 69 / 0.09);
+  --accent-line: rgb(255 122 69 / 0.45);
+
+  --done: #8fd14f;
+  --done-wash: rgb(143 209 79 / 0.1);
+  --progress: #6aacff;
+  --progress-wash: rgb(106 172 255 / 0.1);
+  --warn: #f3b955; /* draft previews only */
+
+  --axis-x: #f25c66;
+  --axis-y: #8fd14f;
+  --axis-z: #4f9bff;
+
+  --grid: rgb(238 240 244 / 0.045);
+  --hatch: rgb(238 240 244 / 0.05);
 
   /* Aliases read by the inline SVG diagrams (src/assets/diagrams/). */
   --paper: var(--surface);
   --signal: var(--accent);
   --signal-text: var(--accent-text);
   --signal-wash: var(--accent-wash);
-  --dg-stroke: #7d8b99;
+  --dg-stroke: #808a99;
 
+  --font-display: 'Space Grotesk Variable', 'IBM Plex Sans', system-ui, sans-serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --page-max: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --section-gap: clamp(88px, 11vw, 148px);
+  --page-max: 1200px;
+  --gutter: clamp(18px, 4vw, 44px);
+  --section-gap: clamp(96px, 12vw, 160px);
   --header-height: 64px;
-  --radius: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
@@ -67,7 +81,6 @@ html {
   }
 }
 
-/* The background lives on <html> only: a body background would paint over the grid below. */
 body {
   margin: 0;
   color: var(--ink);
@@ -80,31 +93,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Faint coordinate grid behind the top of every page, fading out as the page scrolls. */
-body::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 900px;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
-  mask-image: radial-gradient(ellipse 85% 70% at 65% 0%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 65% 0%, #000 0%, transparent 78%);
-}
-
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
+  font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -162,7 +159,7 @@ code {
   padding: 0.12em 0.36em;
   background: var(--surface-strong);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
   overflow-wrap: anywhere;
 }
 
@@ -177,9 +174,9 @@ code {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -220,43 +217,97 @@ code {
   color: var(--accent-ink);
 }
 
-/* Path-style label above a page or section title: "~/projects". */
-.path {
+/* Small label above a title: "01 · About". The diamond is the site's vertex mark. */
+.eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow .idx {
   color: var(--accent-text);
 }
 
-.path::before {
-  content: '';
-  width: 18px;
-  height: 1px;
-  background: var(--accent-line);
-}
-
-/* Status dot: the one recurring accent mark. */
-.dot {
+.vertex {
   display: inline-block;
+  flex: none;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-wash), 0 0 12px rgb(62 230 166 / 0.55);
+  transform: rotate(45deg);
+}
+
+/* Discreet type tag of a project: "Desktop application", "VR / AR". */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(11 12 16 / 0.78);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Progress status, shared by projects, courses and the internship (src/data/status.ts). */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   flex: none;
 }
 
-/* Reference ID of a project or wargame: PRJ-01, WG-03. */
-.ref {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--accent-text);
+.status--completed {
+  color: var(--done);
+}
+
+.status--completed::before {
+  background: var(--done);
+}
+
+.status--in-progress {
+  color: var(--progress);
+}
+
+/* Half-filled: started, not finished. */
+.status--in-progress::before {
+  background: linear-gradient(90deg, var(--progress) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1.5px var(--progress);
+}
+
+.status--planned {
+  color: var(--muted);
+}
+
+.status--planned::before {
+  border: 1.5px dashed var(--muted);
 }
 
 /* Spec table: two-column label / value list used across the site. */
@@ -304,7 +355,7 @@ code {
   line-height: 1.5;
   padding: 2px 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--muted);
   background: var(--bg-elev);
   white-space: nowrap;
@@ -322,7 +373,7 @@ code {
   align-items: center;
   padding: 1px 7px;
   border: 1px dashed var(--warn);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--warn);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -332,11 +383,59 @@ code {
   white-space: nowrap;
 }
 
-/* Bordered surface used by cards, the terminal and the coverage matrix. */
+/* Bordered surface used by cards and panels. */
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+}
+
+/* Dashed surface: something reserved or planned that does not exist yet. */
+.ghost {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+/*
+  Selection outline: on hover or keyboard focus, an interactive surface gets the orange outline
+  and corner handles an editor draws around the selected object.
+*/
+.selectable {
+  position: relative;
+}
+
+.selectable::before,
+.selectable::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.selectable::after {
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+}
+
+.selectable::before {
+  inset: -4px;
+  z-index: 3;
+  --handle: linear-gradient(var(--accent), var(--accent));
+  background:
+    var(--handle) top left / 7px 7px no-repeat,
+    var(--handle) top right / 7px 7px no-repeat,
+    var(--handle) bottom left / 7px 7px no-repeat,
+    var(--handle) bottom right / 7px 7px no-repeat;
+}
+
+.selectable:hover::before,
+.selectable:hover::after,
+.selectable:focus-within::before,
+.selectable:focus-within::after {
+  opacity: 1;
 }
 
 .button {
@@ -348,13 +447,12 @@ code {
   padding: 0 20px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--bg-elev);
+  background: rgb(15 17 22 / 0.7);
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -365,8 +463,9 @@ code {
 }
 
 .button:hover {
-  color: var(--accent-text);
+  color: var(--ink);
   border-color: var(--accent-line);
+  background: var(--accent-wash);
 }
 
 .button--solid {
@@ -401,6 +500,10 @@ a:hover .arrow {
 
 a:hover .arrow--left {
   transform: translateX(-3px);
+}
+
+a:hover .arrow--out {
+  transform: translate(2px, -2px);
 }
 
 /* ---------- Figures and diagrams ---------- */

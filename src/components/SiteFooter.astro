@@ -1,4 +1,5 @@
 ---
+import CubeMark from './CubeMark.astro';
 import { profile } from '../data/profile';
 import { url } from '../lib/url';
 ---
@@ -6,10 +7,13 @@ import { url } from '../lib/url';
 <footer class="site-footer">
   <div class="wrap foot">
     <div class="identity">
-      <p class="name">{profile.name}</p>
-      <p class="mono muted">{profile.role}</p>
+      <CubeMark class="foot-mark" />
+      <div>
+        <p class="name">{profile.name}</p>
+        <p class="role">{profile.role}</p>
+      </div>
     </div>
-    <ul class="mono links">
+    <ul class="links">
       <li><a href={`mailto:${profile.email}`}>Email</a></li>
       <li><a href={profile.github} rel="me">GitHub</a></li>
       <li><a href={profile.linkedin} rel="me">LinkedIn</a></li>
@@ -17,7 +21,7 @@ import { url } from '../lib/url';
     </ul>
   </div>
   <div class="wrap note">
-    <p class="mono">Static site · no cookies · no trackers</p>
+    <p class="mono">Static site built with Astro · the hero scene is a small hand-written canvas renderer · no trackers</p>
   </div>
 </footer>
 
@@ -31,17 +35,33 @@ import { url } from '../lib/url';
   .foot {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 24px;
     padding-block: 40px 28px;
   }
 
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .identity :global(.foot-mark) {
+    width: 34px;
+    height: 34px;
+  }
+
   .name {
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 600;
-    letter-spacing: -0.015em;
-    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    color: var(--muted);
+    font-size: 0.9rem;
   }
 
   .links {
@@ -53,6 +73,8 @@ import { url } from '../lib/url';
 
   .links a {
     color: var(--muted);
+    font-size: 0.94rem;
+    font-weight: 500;
     text-decoration: none;
   }
 
@@ -68,6 +90,7 @@ import { url } from '../lib/url';
   .note .mono {
     padding-top: 16px;
     border-top: 1px solid var(--line);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
+    color: var(--muted);
   }
 </style>

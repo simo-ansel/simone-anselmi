@@ -1,11 +1,14 @@
 ---
-title: Home document archive
+title: ArchiveDocs
 summary: An offline, cross-platform desktop application that turns a household's paper documents into a searchable archive, with scanning and OCR, PDF/A files indexed in SQLite, verified backups and self-repair.
-order: 5
-category: Desktop application
-track: engineering
+order: 1
+type: desktop
 status: completed
 stack: ['C#', '.NET', 'Avalonia', 'SQLite', 'Tesseract OCR']
+highlights:
+  - Core logic independent of the interface and the scanner
+  - Files are the archive; the SQLite index can always be rebuilt
+  - 96 automated checks, zero .NET analyzer warnings
 repo: https://github.com/simo-ansel/ArchiveDocs
 illustration: archive-docs-cover
 coverAlt: 'Data flow of the archive: a scanned page is rotated and cropped, run through offline OCR and saved as a PDF/A file in plain folders, which are the source of truth. A SQLite search index is built from the files and can be rebuilt from them. Backups go to a USB drive, verified with SHA-256 and rotated.'

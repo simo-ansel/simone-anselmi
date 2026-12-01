@@ -1,0 +1,264 @@
+---
+// Education and course pathways, from src/data/learning.ts. The Unity Learn pathways are drawn
+// as a track in the order they are meant to be taken; each node follows its status.
+import StatusBadge from './StatusBadge.astro';
+import Arrow from './Arrow.astro';
+import { education, unityLearn } from '../data/learning';
+import { STATUS_IDS, statusLabel } from '../data/status';
+
+const [degree, ...otherEducation] = education;
+const { pathways } = unityLearn;
+const counts = STATUS_IDS.map((id) => ({ id, count: pathways.filter((p) => p.status === id).length }));
+const progressLabel = counts.map(({ id, count }) => `${count} ${statusLabel(id).toLowerCase()}`).join(', ');
+const shortUrl = (link: string) => link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<div class="learning">
+  <div class="column">
+    <h3 class="mono column-title">University</h3>
+    <article class="degree panel">
+      <p class="degree-meta">
+        <span class="mono place">{degree.place}</span>
+        <StatusBadge status={degree.status} />
+      </p>
+      <h4>{degree.title}</h4>
+      {degree.note && <p class="note">{degree.note}</p>}
+      <ul class="tags" aria-label="Relevant subjects">
+        {degree.subjects.map((subject) => (
+          <li>{subject}</li>
+        ))}
+      </ul>
+    </article>
+
+    {
+      otherEducation.map((entry) => (
+        <article class="school">
+          <p class="degree-meta">
+            <span class="mono place">{entry.place}</span>
+            <StatusBadge status={entry.status} />
+          </p>
+          <h4>{entry.title}</h4>
+          <p class="note">{entry.subjects.join(' · ')}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="column">
+    <h3 class="mono column-title">{unityLearn.provider} pathways</h3>
+    <div class="track panel">
+      <p class="track-lead">
+        Free online course pathways by Unity, taken in this order. They are courses, not professional certifications.
+      </p>
+
+      <div class="progress" role="img" aria-label={`Progress: ${progressLabel}.`}>
+        {pathways.map((p) => <span class:list={['segment', `segment--${p.status}`]} />)}
+      </div>
+
+      <ol class="pathways">
+        {
+          pathways.map((pathway, i) => (
+            <li class:list={['pathway', `pathway--${pathway.status}`]}>
+              <span class="node" aria-hidden="true" />
+              <p class="pathway-meta">
+                <span class="mono idx">{String(i + 1).padStart(2, '0')}</span>
+                <StatusBadge status={pathway.status} />
+              </p>
+              <h4>{pathway.title}</h4>
+              <p class="focus">{pathway.focus}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <a class="mono provider" href={unityLearn.url}>{shortUrl(unityLearn.url)} <Arrow direction="out" /></a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .learning {
+    display: grid;
+    gap: 48px;
+  }
+
+  @media (min-width: 900px) {
+    .learning {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  .column {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .column-title {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+
+  .degree {
+    display: grid;
+    gap: 12px;
+    padding: 26px 28px 28px;
+  }
+
+  .degree-meta,
+  .pathway-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+  }
+
+  .place {
+    color: var(--accent-text);
+    font-size: 0.7rem;
+  }
+
+  h4 {
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .degree .tags {
+    margin-top: 6px;
+  }
+
+  .school {
+    display: grid;
+    gap: 8px;
+    padding: 20px 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .school h4 {
+    font-size: 1.1rem;
+    letter-spacing: -0.015em;
+  }
+
+  .track {
+    padding: 26px 28px 24px;
+  }
+
+  .track-lead {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* Segmented bar: one segment per pathway, coloured by status. */
+  .progress {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    margin: 20px 0 8px;
+  }
+
+  .segment {
+    height: 6px;
+    border-radius: 1px;
+  }
+
+  .segment--completed {
+    background: var(--done);
+  }
+
+  .segment--in-progress {
+    background: linear-gradient(90deg, var(--progress) 50%, var(--progress-wash) 50%);
+  }
+
+  .segment--planned {
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  .pathways {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .pathway {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 16px 0 16px 32px;
+  }
+
+  /* Track line between the nodes. */
+  .pathway::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 30px;
+    bottom: -18px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .pathway:last-child::before {
+    display: none;
+  }
+
+  .node {
+    position: absolute;
+    left: 0;
+    top: 21px;
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    border: 1.5px dashed var(--muted);
+    background: var(--surface);
+  }
+
+  .pathway--completed .node {
+    border: 0;
+    background: var(--done);
+  }
+
+  .pathway--in-progress .node {
+    border: 1.5px solid var(--progress);
+    background: linear-gradient(45deg, var(--progress) 50%, var(--surface) 50%);
+  }
+
+  .pathway h4 {
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+  }
+
+  .pathway--planned h4 {
+    color: var(--muted);
+  }
+
+  .idx {
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+
+  .focus {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    color: var(--accent-text);
+    font-size: 0.7rem;
+    text-decoration: none;
+  }
+</style>

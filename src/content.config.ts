@@ -1,13 +1,13 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { DOMAIN_IDS } from './data/domains';
+import { PROJECT_TYPE_IDS } from './data/project-types';
+import { STATUS_IDS } from './data/status';
 
-// Two collections, one Markdown file per entry. See docs/adding-content.md for the templates.
-// Files starting with `_` are ignored. `draft: true` entries are rendered by `npm run dev`
-// only: the production build, the CV and the coverage matrix never see them.
-
-const domainList = z.array(z.enum(DOMAIN_IDS)).min(1);
+// One collection for every kind of project: games, prototypes, interactive 3D, simulations,
+// VR/AR and software applications. One Markdown file per project; see docs/adding-content.md.
+// Files starting with `_` are ignored. `draft: true` entries are rendered by `npm run dev` only.
+// The Markdown body is the optional case study: a project without one gets a card but no page.
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
@@ -17,20 +17,28 @@ const projects = defineCollection({
         title: z.string(),
         /** One or two sentences: what it is and why it matters. Also used in the CV. */
         summary: z.string(),
-        /** Display order, 1 = first. The home page features the first three. */
+        /** Display order, 1 = first. Placeholders always follow the real projects. */
         order: z.number().int().positive(),
-        category: z.string(),
-        domains: domainList,
+        /** What the project is: see src/data/project-types.ts. */
+        type: z.enum(PROJECT_TYPE_IDS),
+        status: z.enum(STATUS_IDS),
         stack: z.array(z.string()).min(1),
         /** Two to four short points shown on the project card. */
         highlights: z.array(z.string()).max(4).default([]),
         repo: z.url().optional(),
+        /** A playable build, a video or a store page. */
+        demo: z.url().optional(),
         specs: z.array(z.tuple([z.string(), z.string()])).default([]),
-        // Cover: either a raster image (screenshot) or an SVG from src/assets/diagrams/.
+        // Cover: either a raster image (screenshot, render) or an SVG from src/assets/diagrams/.
         cover: image().optional(),
         illustration: z.string().optional(),
         coverAlt: z.string().optional(),
         coverCaption: z.string().optional(),
+        /**
+         * A reserved slot for work that does not exist yet. It is drawn as an empty wireframe
+         * card labelled "Upcoming", never with a page, a cover or links, and the CV skips it.
+         */
+        placeholder: z.boolean().default(false),
         draft: z.boolean().default(false),
       })
       .superRefine((data, ctx) => {
@@ -40,38 +48,13 @@ const projects = defineCollection({
         if ((data.cover || data.illustration) && !data.coverAlt) {
           ctx.addIssue({ code: 'custom', path: ['coverAlt'], message: 'A cover needs `coverAlt`, the text read to people who cannot see it.' });
         }
+        if (data.placeholder && data.status === 'completed') {
+          ctx.addIssue({ code: 'custom', path: ['status'], message: 'A placeholder stands for work not done yet: use `planned` or `in-progress`.' });
+        }
+        if (data.placeholder && (data.repo || data.demo || data.cover || data.illustration)) {
+          ctx.addIssue({ code: 'custom', path: ['placeholder'], message: 'A placeholder has no repo, demo or cover. Remove `placeholder: true` once the project is real.' });
+        }
       }),
 });
 
-const wargames = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/wargames' }),
-  schema: z
-    .object({
-      title: z.string(),
-      /** Platform name; known platforms are described in src/data/platforms.ts. */
-      platform: z.string(),
-      /** Display order within the platform, 1 = first. */
-      order: z.number().int().positive(),
-      /** The discipline the wargame trains, in a few words. */
-      focus: z.string(),
-      /** One or two sentences shown on cards and in the CV. */
-      summary: z.string(),
-      domains: domainList,
-      /** First and last level covered by the write-up, inclusive. */
-      levels: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]),
-      /** Vulnerability classes and techniques, most significant first. */
-      techniques: z.array(z.string()).min(1),
-      tools: z.array(z.string()).default([]),
-      /** Official page of the wargame. */
-      url: z.url(),
-      /** Optional external repository with the full notes and scripts. */
-      writeup: z.url().optional(),
-      draft: z.boolean().default(false),
-    })
-    .refine((data) => data.levels[1] >= data.levels[0], {
-      path: ['levels'],
-      message: '`levels` is [first, last]: the last level cannot come before the first.',
-    }),
-});
-
-export const collections = { projects, wargames };
+export const collections = { projects };

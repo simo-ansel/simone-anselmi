@@ -1,10 +1,14 @@
 ---
-// Project cards shared by the home page (`grid`) and the projects page (`rows`).
-// Each card is fully clickable through a stretched title link, so the accessible name of
-// the link stays short (the project title).
+// The project collection, shared by the home page (`grid`) and the projects page (`rows`).
+// One list for every kind of project; the type is a discreet tag on the cover.
+// A project with a case study is fully clickable through a stretched title link, so the
+// link's accessible name stays short (the title); repository and demo links sit above it.
+// Placeholders are drawn as dashed "Upcoming" slots, with no page and no links.
 import ProjectVisual from './ProjectVisual.astro';
+import StatusBadge from './StatusBadge.astro';
 import Arrow from './Arrow.astro';
-import { reference, type Project } from '../lib/content';
+import { projectTypeLabel } from '../data/project-types';
+import { hasCaseStudy, projectHref, type Project } from '../lib/content';
 import { url } from '../lib/url';
 
 interface Props {
@@ -18,41 +22,72 @@ const { projects, layout = 'grid', titleTag: Title = 'h3' } = Astro.props;
 const tagLimit = layout === 'grid' ? 5 : 8;
 ---
 
-<ol class:list={['projects', `projects--${layout}`]}>
+<ul class:list={['projects', `projects--${layout}`]}>
   {
-    projects.map((project, i) => (
-      <li class="card panel">
-        <ProjectVisual project={project} variant="thumb" />
-        <div class="body">
-          <p class="meta">
-            <span class="ref">{reference('PRJ', i)}</span>
-            <span class="mono category">{project.data.category}</span>
-            {project.data.draft && <span class="badge">Draft</span>}
-          </p>
-          <Title class="title">
-            <a href={url(`/projects/${project.id}/`)}>{project.data.title}</a>
-          </Title>
-          <p class="summary">{project.data.summary}</p>
-          {project.data.highlights.length > 0 && (
-            <ul class="highlights">
-              {project.data.highlights.map((point) => (
-                <li>{point}</li>
+    projects.map((project) => {
+      const { title, summary, type, status, stack, highlights, repo, demo, draft, placeholder } = project.data;
+      const caseStudy = hasCaseStudy(project);
+      return (
+        <li class:list={['card', placeholder ? 'ghost card--placeholder' : 'panel selectable']}>
+          <div class="cover">
+            <ProjectVisual project={project} variant="thumb" />
+            <p class="chips">
+              <span class="chip">{projectTypeLabel(type)}</span>
+              {placeholder && <span class="chip chip--upcoming">Upcoming</span>}
+            </p>
+          </div>
+          <div class="body">
+            <p class="meta">
+              <StatusBadge status={status} />
+              {placeholder && <span class="mono slot">Reserved slot</span>}
+              {draft && <span class="badge">Draft</span>}
+            </p>
+            <Title class="title">
+              {placeholder && <span class="sr-only">Upcoming: </span>}
+              {caseStudy ? <a href={url(projectHref(project))}>{title}</a> : title}
+            </Title>
+            <p class="summary">{summary}</p>
+            {layout === 'rows' && !placeholder && highlights.length > 0 && (
+              <ul class="highlights">
+                {highlights.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            <ul class="tags" aria-label="Technologies">
+              {stack.slice(0, tagLimit).map((item) => (
+                <li>{item}</li>
               ))}
             </ul>
-          )}
-          <ul class="tags" aria-label="Stack">
-            {project.data.stack.slice(0, tagLimit).map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-          <span class="mono cta" aria-hidden="true">
-            Case study <Arrow />
-          </span>
-        </div>
-      </li>
-    ))
+            {placeholder ? (
+              <p class="mono foot muted">Not published yet</p>
+            ) : (
+              (caseStudy || repo || demo) && (
+                <p class="foot">
+                  {caseStudy && (
+                    <span class="mono cta" aria-hidden="true">
+                      Case study <Arrow />
+                    </span>
+                  )}
+                  {repo && (
+                    <a class="mono ext" href={repo} aria-label={`Source code of ${title}`}>
+                      Code <Arrow direction="out" />
+                    </a>
+                  )}
+                  {demo && (
+                    <a class="mono ext" href={demo} aria-label={`Demo of ${title}`}>
+                      Demo <Arrow direction="out" />
+                    </a>
+                  )}
+                </p>
+              )
+            )}
+          </div>
+        </li>
+      );
+    })
   }
-</ol>
+</ul>
 
 <style>
   .projects {
@@ -62,33 +97,56 @@ const tagLimit = layout === 'grid' ? 5 : 8;
   }
 
   .projects--grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   }
 
   .card {
-    position: relative;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     transition:
-      border-color 0.2s ease,
-      transform 0.2s var(--ease),
-      box-shadow 0.2s ease;
+      transform 0.25s var(--ease),
+      box-shadow 0.25s ease;
   }
 
-  .card:hover {
-    border-color: var(--accent-line);
-    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  .card.panel:hover {
+    box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.95);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .card:hover {
-      transform: translateY(-2px);
+    .card.panel:hover {
+      transform: translateY(-3px);
+    }
+
+    .card.panel:hover .cover :global(img),
+    .card.panel:hover .cover :global(.diagram-art) {
+      transform: scale(1.025);
     }
   }
 
-  .card:focus-within {
-    border-color: var(--accent-line);
+  .cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card--placeholder .cover {
+    border-bottom-style: dashed;
+    border-bottom-color: var(--line-strong);
+  }
+
+  .chips {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip--upcoming {
+    border-style: dashed;
+    color: var(--muted);
   }
 
   .body {
@@ -106,18 +164,26 @@ const tagLimit = layout === 'grid' ? 5 : 8;
     gap: 6px 14px;
   }
 
-  .category {
+  .slot {
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: 0.66rem;
   }
 
   .title {
-    font-size: 1.4rem;
-    letter-spacing: -0.025em;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+  }
+
+  .card--placeholder .title {
+    color: var(--muted);
   }
 
   .title a {
     text-decoration: none;
+  }
+
+  .title a:hover {
+    color: var(--ink);
   }
 
   /* Stretched link: the whole card is the click target. */
@@ -153,10 +219,11 @@ const tagLimit = layout === 'grid' ? 5 : 8;
     content: '';
     position: absolute;
     left: 2px;
-    top: 0.6em;
-    width: 8px;
-    height: 2px;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
     background: var(--accent);
+    transform: rotate(45deg);
   }
 
   .tags {
@@ -164,12 +231,39 @@ const tagLimit = layout === 'grid' ? 5 : 8;
     padding-top: 6px;
   }
 
+  .card--placeholder .tags li {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    font-size: 0.72rem;
+  }
+
   .cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     color: var(--accent-text);
-    font-size: 0.72rem;
+  }
+
+  .ext {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 4px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .ext:hover {
+    color: var(--accent-text);
   }
 
   /* Rows: visual beside the text on wide screens. */
@@ -179,12 +273,24 @@ const tagLimit = layout === 'grid' ? 5 : 8;
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
 
-    .projects--rows .card :global(.visual--thumb) {
-      height: 100%;
-      aspect-ratio: auto;
-      min-height: 320px;
+    .projects--rows .cover {
       border-bottom: 0;
       border-right: 1px solid var(--line);
+      border-radius: calc(var(--radius-lg) - 1px) 0 0 calc(var(--radius-lg) - 1px);
+    }
+
+    .projects--rows .card--placeholder .cover {
+      border-right: 1px dashed var(--line-strong);
+    }
+
+    .projects--rows .cover :global(.visual--thumb) {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 300px;
+    }
+
+    .projects--rows .card--placeholder .cover :global(.visual--thumb) {
+      min-height: 220px;
     }
 
     .projects--rows .body {
@@ -192,7 +298,7 @@ const tagLimit = layout === 'grid' ? 5 : 8;
     }
 
     .projects--rows .title {
-      font-size: 1.75rem;
+      font-size: 1.85rem;
     }
   }
 </style>

@@ -1,9 +1,9 @@
 ---
 title: LogMonitor
 summary: A Bash tool that collects the security events of a Linux server from thirteen log sources into a readable HTML report, and sends an alert only when something crosses a threshold.
-order: 2
-category: Security monitoring
-domains: [monitoring]
+order: 4
+type: tool
+status: completed
 stack: ['Bash', 'journald', 'auditd', 'systemd', 'msmtp', 'cron']
 highlights:
   - Thirteen sources, read from log files or the systemd journal

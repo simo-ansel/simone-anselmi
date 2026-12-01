@@ -3,26 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import ProjectList from '../components/ProjectList.astro';
-import WargameList from '../components/WargameList.astro';
-import Coverage from '../components/Coverage.astro';
+import SkillMatrix from '../components/SkillMatrix.astro';
+import Learning from '../components/Learning.astro';
+import Internship from '../components/Internship.astro';
 import Arrow from '../components/Arrow.astro';
-import { getCoverage, getProjects, getWargames } from '../lib/content';
-import { about, education, experience, principles, profile, skills } from '../data/profile';
+import { getProjects } from '../lib/content';
+import { about, interests, profile } from '../data/profile';
 import { url } from '../lib/url';
 
-// The home page features the first projects by `order`; /projects/ lists all of them.
-// Every wargame fits in the compact scoreboard.
-const HOME_PROJECTS = 3;
+// The home page shows the first projects (real ones first, then the "Upcoming" slots);
+// /projects/ lists all of them.
+const HOME_PROJECTS = 6;
 const projects = await getProjects();
-const wargames = await getWargames();
-const coverage = getCoverage(projects, wargames);
-const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const shortUrl = (link: string) => link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
 <BaseLayout>
-  <Hero projectCount={projects.length} wargameCount={wargames.length} />
+  <Hero />
 
-  <Section id="about" title="About">
+  <Section id="about" index={1} label="About" title="Software that runs in real time">
     <div class="about">
       <p class="lede">{about.lede}</p>
       <div class="body">
@@ -30,127 +29,81 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
       </div>
     </div>
 
-    <h3 class="mono sub">How I work</h3>
-    <ol class="principles">
+    <h3 class="mono sub">Areas of interest</h3>
+    <ul class="interests">
       {
-        principles.map((p, i) => (
-          <li class="panel">
-            <span class="ref">{String(i + 1).padStart(2, '0')}</span>
-            <h4>{p.title}</h4>
-            <p>{p.text}</p>
+        interests.map((item, i) => (
+          <li>
+            <span class="mono num">{String(i + 1).padStart(2, '0')}</span>
+            <h4>{item.title}</h4>
+            <p>{item.text}</p>
           </li>
         ))
       }
-    </ol>
+    </ul>
   </Section>
 
   <Section
     id="projects"
+    index={2}
+    label="Selected work"
     title="Projects"
-    lead="Security tools built end to end: the threat they address, the design decisions and how each one is verified."
+    lead="One collection for everything I build: games and prototypes, interactive 3D, simulations and software applications. Each entry says what it is, how it was built and where it stands."
     more={{ href: '/projects/', label: 'All projects' }}
   >
-    <ProjectList projects={projects.slice(0, HOME_PROJECTS)} layout="grid" />
-  </Section>
-
-  <Section
-    id="wargames"
-    title="Wargames"
-    lead="Offensive security practice on intentionally vulnerable systems. Each write-up explains the vulnerability, the exploitation path and the defensive lesson."
-    more={{ href: '/wargames/', label: 'All write-ups' }}
-  >
-    <WargameList wargames={wargames} layout="table" />
+    <ProjectList projects={projects.slice(0, HOME_PROJECTS)} />
   </Section>
 
   <Section
     id="skills"
-    title="Skills"
-    lead="Every domain below links to the work that demonstrates it."
+    index={3}
+    label="Technologies"
+    title="Skills, on an honest scale"
+    lead="Each technology is placed on an explicit scale, from planned to used in a published project, so the list shows what I can do today and what I am working toward."
   >
-    <h3 class="mono sub sub--first">Coverage</h3>
-    <Coverage rows={coverage} />
-
-    <h3 class="mono sub">Skills and tools</h3>
-    <table class="spec-table skills">
-      <tbody>
-        {
-          skills.map((group) => (
-            <tr>
-              <th scope="row">{group.label}</th>
-              <td>
-                <ul class="skill-list">
-                  {group.items.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+    <SkillMatrix />
   </Section>
 
-  <Section id="background" title="Background">
-    <div class="timeline">
-      <div>
-        <h3 class="mono sub sub--first">Education</h3>
-        <ul class="entries">
-          {
-            education.map((e) => (
-              <li>
-                <h4>{e.title}</h4>
-                <p class="place">{e.place}</p>
-                <ul class="tags" aria-label="Relevant subjects">
-                  {e.subjects.map((subject) => (
-                    <li>{subject}</li>
-                  ))}
-                </ul>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h3 class="mono sub sub--first">Experience</h3>
-        <ul class="entries">
-          {
-            experience.map((e) => (
-              <li>
-                <h4>{e.title}</h4>
-                <p class="place">{e.place}</p>
-                <p class="detail">{e.detail}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <h3 class="mono sub">Languages</h3>
-        <p class="detail">{profile.languages}</p>
-      </div>
-    </div>
+  <Section
+    id="learning"
+    index={4}
+    label="Education & learning"
+    title="Where the skills come from"
+    lead="The university degree provides the foundations; the Unity Learn pathways add engine-specific practice, one step at a time."
+  >
+    <Learning />
   </Section>
 
-  <Section id="contact" title="Contact" lead="For roles, collaborations or questions about a write-up, email is the quickest way to reach me.">
+  <Section id="internship" index={5} label="Internship" title="Physics simulation & 3D">
+    <Internship />
+  </Section>
+
+  <Section
+    id="contact"
+    index={6}
+    label="Contact"
+    title="Get in touch"
+    lead="For opportunities, collaborations or questions about a project, email is the quickest way to reach me."
+  >
     <a class="email" href={`mailto:${profile.email}`}>
-      <span class="prompt" aria-hidden="true">&gt;</span>
       <span class="email-text">{profile.email}</span><Arrow class="email-arrow" />
     </a>
 
     <ul class="contact-links">
       <li>
-        <a href={profile.github} rel="me" class="panel">
+        <a href={profile.github} rel="me" class="panel selectable">
           <span class="mono label">GitHub</span>
           <span>{shortUrl(profile.github)}</span>
         </a>
       </li>
       <li>
-        <a href={profile.linkedin} rel="me" class="panel">
+        <a href={profile.linkedin} rel="me" class="panel selectable">
           <span class="mono label">LinkedIn</span>
           <span>{profile.linkedinHandle}</span>
         </a>
       </li>
       <li>
-        <a href={url('/cv/')} class="panel">
+        <a href={url('/cv/')} class="panel selectable">
           <span class="mono label">CV</span>
           <span>One-page résumé, A4</span>
         </a>
@@ -161,12 +114,9 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
 
 <style>
   .sub {
-    margin: 64px 0 20px;
+    margin: 72px 0 8px;
     color: var(--muted);
-  }
-
-  .sub--first {
-    margin-top: 0;
+    font-size: 0.72rem;
   }
 
   /* About */
@@ -177,16 +127,17 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
 
   @media (min-width: 900px) {
     .about {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 64px;
     }
   }
 
   .lede {
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
     font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 
@@ -197,120 +148,35 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
     color: var(--muted);
   }
 
-  .principles {
+  /* Interests: a ruled list, not a wall of icon cards. */
+  .interests {
     list-style: none;
     display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    column-gap: 40px;
   }
 
-  .principles li {
+  .interests li {
     display: grid;
-    align-content: start;
-    gap: 10px;
-    padding: 20px 22px 22px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
   }
 
-  .principles h4 {
-    font-size: 1.1rem;
-    line-height: 1.25;
-  }
-
-  .principles p {
-    font-size: 0.94rem;
-    color: var(--muted);
-  }
-
-  /* Skills: the coverage panel's top edge replaces the table's top border. */
-  .skills th {
-    width: 30%;
-  }
-
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 0;
-    list-style: none;
-  }
-
-  .skill-list li {
-    font-size: 0.97rem;
-  }
-
-  /* The separator trails each item, so a wrapped line never starts with one. */
-  .skill-list li:not(:last-child)::after {
-    content: '·';
-    display: inline-block;
-    margin: 0 0.55em;
-    color: var(--faint);
-  }
-
-  @media (max-width: 640px) {
-    .skills th,
-    .skills td {
-      display: block;
-      width: auto;
-    }
-
-    .skills td {
-      border-top: 0;
-      padding-top: 0;
-      padding-bottom: 14px;
-    }
-  }
-
-  /* Background */
-  .timeline {
-    display: grid;
-    gap: 56px;
-  }
-
-  @media (min-width: 860px) {
-    .timeline {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 56px;
-    }
-  }
-
-  .entries {
-    list-style: none;
-    display: grid;
-    gap: 28px;
-  }
-
-  .entries > li {
-    display: grid;
-    gap: 6px;
-    padding: 18px 0 0 20px;
-    border-left: 1px solid var(--line-strong);
-    position: relative;
-  }
-
-  /* Timeline node on the rule. */
-  .entries > li::before {
-    content: '';
-    position: absolute;
-    left: -4px;
-    top: 24px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1.5px solid var(--accent);
-  }
-
-  .entries h4 {
-    font-size: 1.25rem;
-    line-height: 1.3;
-  }
-
-  .place {
+  .num {
+    grid-row: span 2;
+    padding-top: 4px;
     color: var(--accent-text);
-    font-size: 0.95rem;
-    margin-bottom: 6px;
+    font-size: 0.7rem;
   }
 
-  .detail {
+  .interests h4 {
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+
+  .interests p {
     color: var(--muted);
     font-size: 0.95rem;
   }
@@ -319,24 +185,28 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
   .email {
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: 0.35em;
     max-width: 100%;
-    font-size: clamp(1.35rem, 4.6vw, 2.6rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5vw, 3rem);
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
     text-decoration: none;
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   .email-text {
     min-width: 0;
     overflow-wrap: anywhere;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease);
   }
 
-  .email .prompt {
-    font-family: var(--font-mono);
-    font-weight: 400;
-    color: var(--accent-text);
+  .email:hover .email-text {
+    background-size: 100% 2px;
   }
 
   .email :global(.email-arrow) {
@@ -346,32 +216,30 @@ const shortUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replac
   .contact-links {
     list-style: none;
     display: grid;
-    gap: 12px;
-    margin-top: 40px;
+    gap: 14px;
+    margin-top: 44px;
   }
 
   @media (min-width: 760px) {
     .contact-links {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
   }
 
   .contact-links a {
     display: grid;
     gap: 4px;
-    padding: 16px 20px;
+    padding: 18px 22px;
     text-decoration: none;
-    transition: border-color 0.15s ease;
   }
 
   .contact-links a:hover {
-    border-color: var(--accent-line);
     color: var(--ink);
   }
 
   .label {
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
 </style>

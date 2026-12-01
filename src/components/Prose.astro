@@ -30,8 +30,8 @@ const html = inlineDiagrams(withBase(await Astro.slots.render('default')));
     margin: 64px 0 18px;
     padding-top: 16px;
     border-top: 1px solid var(--line-strong);
-    font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-    letter-spacing: -0.025em;
+    font-size: clamp(1.4rem, 2.3vw, 1.75rem);
+    letter-spacing: -0.03em;
   }
 
   .prose :global(h2)::before {
@@ -92,11 +92,12 @@ const html = inlineDiagrams(withBase(await Astro.slots.render('default')));
   .prose :global(ul > li)::before {
     content: '';
     position: absolute;
-    left: 2px;
-    top: 0.7em;
-    width: 9px;
-    height: 2px;
+    left: 3px;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
     background: var(--accent);
+    transform: rotate(45deg);
   }
 
   .prose :global(ol) {

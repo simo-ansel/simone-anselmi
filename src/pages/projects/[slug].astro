@@ -3,27 +3,31 @@ import { render } from 'astro:content';
 import DetailPage from '../../components/DetailPage.astro';
 import Prose from '../../components/Prose.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
-import { getProjects, reference, type Project } from '../../lib/content';
-import { domainLabel } from '../../data/domains';
+import { getProjects, hasCaseStudy, projectHref, type Project } from '../../lib/content';
+import { projectTypeLabel } from '../../data/project-types';
 
-// Drafts get a page in development only, so their URLs do not exist in production.
+// Only real projects with a written case study get a page. Drafts get one in development only,
+// so their URLs do not exist in production.
 export async function getStaticPaths() {
-  const projects = await getProjects();
+  const projects = (await getProjects()).filter(hasCaseStudy);
   return projects.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, index: i, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
+    props: { entry, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
   }));
 }
 
 interface Props {
   entry: Project;
-  index: number;
   next?: Project;
 }
 
-const { entry, index, next } = Astro.props;
+const { entry, next } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, summary, category, stack, repo, specs, domains, draft } = entry.data;
+const { title, summary, type, status, stack, repo, demo, specs, draft } = entry.data;
+const links = [
+  ...(repo ? [{ href: repo, label: 'Source code', solid: true }] : []),
+  ...(demo ? [{ href: demo, label: 'Demo', solid: !repo }] : []),
+];
 ---
 
 <DetailPage
@@ -31,16 +35,13 @@ const { title, summary, category, stack, repo, specs, domains, draft } = entry.d
   summary={summary}
   draft={draft}
   back={{ href: '/projects/', label: 'All projects' }}
-  reference={reference('PRJ', index)}
-  kicker={category}
+  kicker={projectTypeLabel(type)}
+  status={status}
   specs={specs}
-  tagRows={[
-    { label: 'Domains', items: domains.map(domainLabel), accent: true },
-    { label: 'Stack', items: stack },
-  ]}
-  links={repo ? [{ href: repo, label: 'Source on GitHub', solid: true }] : []}
+  tagRows={[{ label: 'Stack', items: stack }]}
+  links={links}
   headings={headings}
-  next={next && { href: `/projects/${next.id}/`, title: next.data.title, label: 'Next project' }}
+  next={next && { href: projectHref(next), title: next.data.title, label: 'Next project' }}
 >
   <ProjectVisual project={entry} variant="cover" />
   <Prose>

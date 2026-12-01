@@ -1,0 +1,175 @@
+---
+// The university internship, from src/data/learning.ts. While it is planned the card is drawn
+// dashed and says only what is known; organization, outcomes and stack appear once filled in.
+import StatusBadge from './StatusBadge.astro';
+import { internship } from '../data/learning';
+
+const { title, status, organization, description, outcomes, stack } = internship;
+const planned = status === 'planned';
+---
+
+<article class:list={['internship', planned ? 'ghost' : 'panel']}>
+  <div class="text">
+    <p class="meta">
+      <StatusBadge status={status} />
+      {organization && <span class="mono org">{organization}</span>}
+    </p>
+    <h3>{title}</h3>
+    <p class="description">{description}</p>
+    {
+      outcomes.length > 0 ? (
+        <ul class="outcomes">
+          {outcomes.map((outcome) => (
+            <li>{outcome}</li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mono pending">Details and results will be added once the internship is under way.</p>
+      )
+    }
+    {
+      stack.length > 0 && (
+        <ul class="tags" aria-label="Technologies">
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <!-- What a physics step is: a trajectory advanced one time step at a time. -->
+  <svg class="sketch" viewBox="0 0 320 180" aria-hidden="true" focusable="false">
+    <path class="ground" d="M8 156H312" />
+    <path class="trajectory" d="M28 150C88 18 200 18 296 150" />
+    <g class="samples">
+      <circle cx="28" cy="150" r="5" />
+      <circle cx="62" cy="95" r="5" />
+      <circle cx="103" cy="62" r="5" />
+      <circle cx="148.5" cy="51" r="5" />
+      <circle cx="197" cy="62" r="5" />
+      <circle cx="247" cy="95" r="5" />
+      <circle class="current" cx="296" cy="150" r="6" />
+    </g>
+    <path class="velocity" d="M28 150 48.5 104.5M42 109.3l6.5-4.8.7 8" />
+    <text x="56" y="110">v</text>
+    <text x="118" y="40">dt</text>
+  </svg>
+</article>
+
+<style>
+  .internship {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  @media (min-width: 860px) {
+    .internship {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 48px;
+    }
+  }
+
+  .text {
+    display: grid;
+    gap: 14px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+  }
+
+  .org {
+    color: var(--accent-text);
+    font-size: 0.7rem;
+  }
+
+  h3 {
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .description {
+    max-width: 60ch;
+    color: var(--muted);
+  }
+
+  .pending {
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+
+  .outcomes {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .outcomes li {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .outcomes li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .sketch {
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
+    overflow: visible;
+  }
+
+  .sketch path,
+  .sketch circle {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ground {
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+  }
+
+  .trajectory {
+    stroke: var(--faint);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 6;
+  }
+
+  .samples circle {
+    stroke: var(--muted);
+    stroke-width: 1.2;
+    stroke-dasharray: 2 3;
+  }
+
+  .samples .current {
+    stroke: var(--accent);
+    stroke-dasharray: none;
+  }
+
+  .velocity {
+    stroke: var(--accent);
+    stroke-width: 1.4;
+  }
+
+  .sketch text {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+</style>

@@ -1,0 +1,194 @@
+---
+// Technologies grouped by area, each on the explicit scale defined in src/data/skills.ts:
+// a four-step meter, the level in words and what the level rests on.
+import { LEVEL_IDS, MAX_LEVEL_RANK, levels, skillGroups, type LevelId } from '../data/skills';
+
+const steps = Array.from({ length: MAX_LEVEL_RANK }, (_, i) => i + 1);
+const meter = (level: LevelId) => steps.map((step) => step <= levels[level].rank);
+---
+
+<div class="skills">
+  <div class="legend">
+    <p class="mono legend-title">How to read the levels</p>
+    <ol class="scale">
+      {
+        LEVEL_IDS.map((id) => (
+          <li class:list={['level', `level--${id}`]}>
+            <span class="meter" aria-hidden="true">
+              {meter(id).map((on) => (
+                <i class:list={{ on }} />
+              ))}
+            </span>
+            <span class="level-name">{levels[id].label}</span>
+            <span class="level-desc">{levels[id].description}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="groups">
+    {
+      skillGroups.map((group, g) => (
+        <section class="group panel" aria-labelledby={`skills-group-${g}`}>
+          <h3 id={`skills-group-${g}`}>{group.title}</h3>
+          <ul>
+            {group.skills.map((skill) => (
+              <li class:list={['skill', `level--${skill.level}`]}>
+                <span class="skill-name">{skill.name}</span>
+                <span class="meter" aria-hidden="true">
+                  {meter(skill.level).map((on) => (
+                    <i class:list={{ on }} />
+                  ))}
+                </span>
+                <span class="skill-meta">
+                  <span class="skill-level">{levels[skill.level].label}</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span class="skill-evidence">{skill.evidence}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .skills {
+    display: grid;
+    gap: 28px;
+  }
+
+  /* Legend: the five levels, lowest first. */
+  .legend {
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elev);
+  }
+
+  .legend-title {
+    color: var(--muted);
+    font-size: 0.68rem;
+    margin-bottom: 14px;
+  }
+
+  .scale {
+    list-style: none;
+    display: grid;
+    gap: 14px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  }
+
+  .level {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 10px;
+  }
+
+  .level-name {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .level-desc {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  /* The meter: four steps. Planned items show the empty steps dashed. */
+  .meter {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .meter i {
+    width: 14px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--line-strong);
+  }
+
+  .meter i.on {
+    background: var(--ink);
+  }
+
+  .level--project .meter i.on {
+    background: var(--accent);
+  }
+
+  .level--planned .meter i {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--faint);
+  }
+
+  .groups {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 960px) {
+    .groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .group {
+    padding: 24px 24px 10px;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.025em;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group ul {
+    list-style: none;
+  }
+
+  .skill {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 14px 0;
+  }
+
+  .skill + .skill {
+    border-top: 1px solid var(--line);
+  }
+
+  .skill-name {
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .skill-meta {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .skill-level {
+    color: var(--ink);
+  }
+
+  .level--planned .skill-name,
+  .level--planned .skill-level {
+    color: var(--muted);
+  }
+
+  .sep {
+    margin: 0 0.4em;
+    color: var(--faint);
+  }
+</style>

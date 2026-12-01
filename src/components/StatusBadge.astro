@@ -1,0 +1,13 @@
+---
+// Progress status of a project, a course or the internship (src/data/status.ts).
+import { statusLabel, type StatusId } from '../data/status';
+
+interface Props {
+  status: StatusId;
+  class?: string;
+}
+
+const { status, class: className } = Astro.props;
+---
+
+<span class:list={['status', `status--${status}`, className]}>{statusLabel(status)}</span>
